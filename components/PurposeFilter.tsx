@@ -35,7 +35,10 @@ export function PurposeFilter({
   return (
     <div data-filter={value} data-area={area}>
       <div className="mb-8 flex flex-col gap-3">
-        <div role="group" aria-label="Подбор по назначению" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Подбор по назначению" className="flex flex-wrap items-center gap-2">
+          <span aria-hidden className="text-ink-muted w-full text-xs font-medium tracking-[0.08em] uppercase sm:w-28">
+            Назначение
+          </span>
           {options.map(([key, label]) => (
             <button
               key={key}
@@ -52,7 +55,10 @@ export function PurposeFilter({
           ))}
         </div>
         {areas && areas.length > 1 && (
-          <div role="group" aria-label="Площадь" className="flex flex-wrap gap-2">
+          <div role="group" aria-label="Площадь" className="flex flex-wrap items-center gap-2">
+            <span aria-hidden className="text-ink-muted w-full text-xs font-medium tracking-[0.08em] uppercase sm:w-28">
+              Площадь
+            </span>
             {[{ key: "all", label: "Любая площадь" }, ...areas].map((a) => (
               <button
                 key={a.key}

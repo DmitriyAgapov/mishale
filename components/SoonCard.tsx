@@ -72,17 +72,17 @@ export function SoonCard({ title, purposes, phone }: { title: string; purposes: 
     <div
       data-card
       data-p={purposes.join(" ")}
-      className="rounded-card bg-surface shadow-card flex flex-col overflow-hidden"
+      className="rounded-card bg-brand-soft flex flex-col overflow-hidden"
     >
-      <div className="bg-brand-soft text-brand relative flex aspect-[16/10] items-center justify-center">
+      <div className="bg-line text-brand relative flex aspect-[16/10] items-center justify-center">
         <Bath className="size-16" aria-hidden />
         <span className="bg-ink absolute top-3 left-3 rounded-full px-3 py-1 text-sm font-semibold text-white">
           Скоро
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-1 p-5">
-        <h3 className="text-h3 font-semibold">{title}</h3>
-        <p className="text-ink-muted">Готовим страницу проекта. Цену и планировку пришлём по запросу.</p>
+        <h3 className="text-lg font-medium">{title}</h3>
+        <p className="text-ink-muted text-sm">Готовим страницу проекта. Цену и планировку пришлём по запросу.</p>
         <div className="mt-auto pt-4">
           <PriceDialog
             title={title}

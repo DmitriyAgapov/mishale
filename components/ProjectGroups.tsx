@@ -38,10 +38,13 @@ export function ProjectGroups({
       areas={groups.map((g) => ({ key: g.c, label: areaLabel(g.c, g.items) }))}
       index={projects.map((p) => ({ purposes: p.purposes, group: p.category }))}
     >
-      <div className="flex flex-col gap-16">
+      <div className="flex flex-col gap-14">
         {groups.map(({ c, items }, gi) => (
           <div key={c} data-group={c}>
-            <H className="text-h3 font-semibold md:text-2xl">{categoryTitles[c]}</H>
+            <div className="border-ink/15 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t pt-5">
+              <H className="text-2xl font-medium tracking-tight md:text-[1.75rem]">{categoryTitles[c]}</H>
+              {c !== "banya" && <p className="text-ink-muted">{areaLabel(c, items)}</p>}
+            </div>
             {/* 2 в ряд на всех ширинах от sm (решение 16.11.2026: карточки крупнее, визуализации виднее) */}
             <div className="mt-5 grid gap-6 sm:grid-cols-2">
               {items.map((p, i) =>
