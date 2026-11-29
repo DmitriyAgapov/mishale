@@ -16,7 +16,7 @@ import {
   SuitableFor,
 } from "@/components/blocks/project";
 import { DemoFrame } from "@/components/demo/Demo";
-import { Cases, Financing, Offer } from "@/components/blocks/common";
+import { Cases, Financing, FormPanel, Offer } from "@/components/blocks/common";
 import { BanyaVariantHint } from "@/components/SoonCard";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { JsonLd } from "@/components/JsonLd";
@@ -161,33 +161,20 @@ export function ProjectView({ base, project, withBanya, settings, all }: Props) 
         </Section>
       )}
 
-      <Section id="zayavka" tone="panel">
-        <div className="grid gap-8 md:grid-cols-2 md:items-start">
-          <div>
-            <h2 className="text-h2 font-medium tracking-tight md:text-[2.5rem] md:leading-[1.1]">
-              Получите смету на {project.title.toLowerCase()}
-            </h2>
-            <p className="text-ink-muted mt-3 text-lg">
-              Посчитаем полную стоимость под ключ для вашего участка: дом, фундамент, доставку и подключение.
-              Перезвоним в рабочее время.
-            </p>
-            <a
-              href={settings.phone.href}
-              data-goal="click_phone"
-              className="hover:text-brand mt-6 inline-block text-2xl font-semibold"
-            >
-              {settings.phone.display}
-            </a>
-          </div>
-          <LeadForm
-            form="project"
-            project={project.title}
-            packages={project.packages.map((p) => p.name)}
-            phone={settings.phone}
-            submitLabel="Получить смету"
-          />
-        </div>
-      </Section>
+      <FormPanel
+        settings={settings}
+        eyebrow="Смета"
+        title={`Получите смету на ${project.title.toLowerCase()}`}
+        text="Посчитаем полную стоимость под ключ для вашего участка: дом, фундамент, доставку и подключение."
+      >
+        <LeadForm
+          form="project"
+          project={project.title}
+          packages={project.packages.map((p) => p.name)}
+          phone={settings.phone}
+          submitLabel="Получить смету"
+        />
+      </FormPanel>
 
       <JsonLd<Product>
         data={{

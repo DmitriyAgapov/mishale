@@ -6,7 +6,8 @@ import { categories, categoryTitles, purposes, purposeTitles } from "./lib/conte
 // Поля повторяют lib/content/schemas.ts; форму, которую пишет Keystatic, к схеме сайта приводит lib/content/normalize.ts.
 
 const text = (label: string, description?: string) => fields.text({ label, description });
-const longText = (label: string) => fields.text({ label, multiline: true });
+const longText = (label: string, description?: string) =>
+  fields.text({ label, description, multiline: true });
 const price = (label = "Цена, ₽") =>
   fields.integer({ label, description: "Пусто — «по запросу»", validation: { min: 1 } });
 
@@ -117,12 +118,12 @@ export default config({
             area: fields.number({ label: "Площадь, м²", step: 0.1, validation: { isRequired: true } }),
             modules: fields.integer({ label: "Модулей", validation: { isRequired: true, min: 1 } }),
             moduleSize: text("Размер модуля", "Например: 2,5 × 6 м"),
-            ceiling: fields.number({ label: "Высота потолков, м", step: 0.01 }),
             moduleWidth: fields.number({
               label: "Ширина модуля, м",
               description: "2,5 или 3 — входит в название: «Дом 54 м² · 3 м»",
               step: 0.5,
             }),
+            ceiling: fields.number({ label: "Высота потолков, м", step: 0.01 }),
             productionWeeks: text("Срок производства, недель", "Пусто — общий срок из настроек"),
           },
           { label: "Параметры" },
@@ -298,10 +299,16 @@ export default config({
         }),
         cases: fields.array(
           fields.object({
+            slug: text(
+              "Адрес страницы",
+              "Латиница и дефис, например dom-60-terenkul → /postroennye/dom-60-terenkul",
+            ),
             title: text("Что построили", "Например: Дом 45 м² «Комфорт»"),
             city: text("Город"),
             date: text("Когда сдали", "Например: сентябрь 2026"),
-            text: longText("Коротко об объекте"),
+            size: text("Размер", "Например: 60 м² + терраса"),
+            text: longText("Коротко об объекте", "Одно-два предложения для карточки"),
+            description: longText("Подробно об объекте", "Для страницы дома: что внутри, как ставили"),
             review: longText("Отзыв владельца"),
             author: text("Автор отзыва", "Только с согласия на публикацию"),
             project: fields.relationship({

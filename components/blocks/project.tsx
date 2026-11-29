@@ -448,12 +448,13 @@ export function Steps({ settings }: { settings: Settings }) {
 export function Delivery({ settings }: { settings: Settings }) {
   if (!settings.delivery.length && !settings.deliveryPhotos.length) return null;
   return (
-    <Section title="Доставка и монтаж">
-      <ul className="flex max-w-3xl flex-col gap-3">
-        {settings.delivery.map((d) => (
-          <li key={d} className="flex gap-3 text-lg">
-            <Check className="text-accent mt-1 size-5 shrink-0" aria-hidden />
-            {d}
+    <Section eyebrow="На участке" title="Доставка и монтаж">
+      {/* Пункты колонками через тонкую линию сверху, с номером — как шаги работы */}
+      <ul className="grid gap-x-6 gap-y-6 md:grid-cols-3">
+        {settings.delivery.map((d, i) => (
+          <li key={d} className="border-ink/15 border-t pt-4">
+            <span className="text-brand text-sm font-medium">{String(i + 1).padStart(2, "0")}</span>
+            <p className="mt-2 text-lg">{d}</p>
           </li>
         ))}
       </ul>

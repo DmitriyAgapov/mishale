@@ -125,6 +125,12 @@ export async function getBanyaVariantProjects(): Promise<Project[]> {
   return (await getProjects()).filter((p) => p.banyaVariant?.published);
 }
 
+// Построенный дом — своя страница (settings.cases)
+export type CaseItem = Settings["cases"][number];
+export function caseHref(item: CaseItem): string {
+  return `/postroennye/${item.slug}`;
+}
+
 // Готовый дом в наличии — своя страница (settings.inStock)
 export type StockItem = Settings["inStock"][number];
 export function stockHref(item: StockItem): string {

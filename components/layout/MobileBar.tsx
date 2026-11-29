@@ -1,4 +1,5 @@
-import { Calculator, MessageCircle, Phone } from "lucide-react";
+import { Calculator, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { getSettings } from "@/lib/content";
 import { LEAD_ANCHOR } from "./nav";
 
@@ -17,7 +18,7 @@ export async function MobileBar() {
       </a>
       {s.whatsapp && (
         <a href={s.whatsapp} className={item} target="_blank" rel="noopener" data-goal="click_whatsapp">
-          <MessageCircle className="text-whatsapp size-5" aria-hidden />
+          <WhatsAppIcon className="text-whatsapp size-5" />
           WhatsApp
         </a>
       )}

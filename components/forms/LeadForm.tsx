@@ -128,14 +128,14 @@ export function LeadForm({
   }
 
   const field =
-    "mt-1 block w-full rounded-control border border-line bg-surface px-4 py-3 text-base outline-none focus:border-brand";
+    "mt-1 block w-full rounded-control border border-line bg-surface px-4 py-2.5 text-base outline-none focus:border-brand";
   const err = "mt-1 text-sm text-danger";
 
   return (
     <form
       onSubmit={(e) => void handleSubmit(onSubmit)(e)}
       noValidate
-      className={cn("rounded-card bg-surface shadow-card flex flex-col gap-4 p-5 md:p-6", className)}
+      className={cn("rounded-card bg-surface shadow-card flex flex-col gap-3.5 p-5 md:p-6", className)}
     >
       {/* Поле-ловушка для ботов: людям не видно */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
@@ -145,41 +145,44 @@ export function LeadForm({
         </label>
       </div>
 
-      <div>
-        <label htmlFor={`${id}-name`} className="font-semibold">
-          Имя
-        </label>
-        <input
-          id={`${id}-name`}
-          autoComplete="name"
-          className={field}
-          aria-invalid={!!errors.name}
-          {...register("name")}
-        />
-        {errors.name && <p className={err}>{errors.name.message}</p>}
-      </div>
+      {/* Имя и телефон в одну строку — форма короче */}
+      <div className="grid gap-3.5 sm:grid-cols-2">
+        <div>
+          <label htmlFor={`${id}-name`} className="text-sm font-medium">
+            Имя
+          </label>
+          <input
+            id={`${id}-name`}
+            autoComplete="name"
+            className={field}
+            aria-invalid={!!errors.name}
+            {...register("name")}
+          />
+          {errors.name && <p className={err}>{errors.name.message}</p>}
+        </div>
 
-      <div>
-        <label htmlFor={`${id}-phone`} className="font-semibold">
-          Телефон
-        </label>
-        <input
-          id={`${id}-phone`}
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          placeholder="+7 (___) ___-__-__"
-          className={field}
-          aria-invalid={!!errors.phone}
-          {...register("phone", {
-            onChange: (e) => setValue("phone", maskPhone(e.target.value)),
-          })}
-        />
-        {errors.phone && <p className={err}>{errors.phone.message}</p>}
+        <div>
+          <label htmlFor={`${id}-phone`} className="text-sm font-medium">
+            Телефон
+          </label>
+          <input
+            id={`${id}-phone`}
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="+7 (___) ___-__-__"
+            className={field}
+            aria-invalid={!!errors.phone}
+            {...register("phone", {
+              onChange: (e) => setValue("phone", maskPhone(e.target.value)),
+            })}
+          />
+          {errors.phone && <p className={err}>{errors.phone.message}</p>}
+        </div>
       </div>
 
       <fieldset>
-        <legend className="font-semibold">Как удобнее связаться</legend>
+        <legend className="text-sm font-medium">Как удобнее связаться</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {(
             [
@@ -200,7 +203,7 @@ export function LeadForm({
 
       {packages.length > 0 && (
         <div>
-          <label htmlFor={`${id}-package`} className="font-semibold">
+          <label htmlFor={`${id}-package`} className="text-sm font-medium">
             Комплектация
           </label>
           <select id={`${id}-package`} className={field} {...register("package")}>
@@ -214,10 +217,10 @@ export function LeadForm({
       )}
 
       <div>
-        <label htmlFor={`${id}-comment`} className="font-semibold">
+        <label htmlFor={`${id}-comment`} className="text-sm font-medium">
           Комментарий <span className="text-ink-muted font-normal">— необязательно</span>
         </label>
-        <textarea id={`${id}-comment`} rows={3} className={field} {...register("comment")} />
+        <textarea id={`${id}-comment`} rows={2} className={field} {...register("comment")} />
       </div>
 
       <div>

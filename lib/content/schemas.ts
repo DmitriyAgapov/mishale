@@ -178,14 +178,20 @@ export const settingsSchema = z.object({
     .nullable()
     .default(null),
   // Построенные дома и отзывы. project + withBanya — к какому проекту относится дом:
-  // на странице проекта (или его варианта с баней) показываются только его дома
+  // на странице проекта (или его варианта с баней) показываются только его дома.
+  // У каждого дома своя страница /postroennye/<slug>, список — /postroennye
   cases: z
     .array(
       z.object({
+        slug: z.string().regex(/^[a-z0-9-]+$/, "Адрес страницы — латиница, цифры и дефис"),
         title: z.string(),
         city: z.string(),
         date: z.string(),
+        // Размер для карточки и страницы: «60 м² + терраса»
+        size: z.string().nullable().default(null),
+        // Коротко — на карточке, подробно — на странице дома
         text: z.string(),
+        description: z.string().nullable().default(null),
         project: z.string().nullable().default(null),
         withBanya: z.boolean().default(false),
         review: z.string().nullable().default(null),

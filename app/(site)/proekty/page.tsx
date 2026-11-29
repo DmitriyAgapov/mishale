@@ -25,23 +25,21 @@ export default async function ProjectsPage() {
     <>
       <Breadcrumbs items={[{ href: "/proekty", label: "Проекты и цены" }]} />
       <Section className="pt-6 md:pt-8">
-        {/* Шапка: крупный заголовок слева, пояснение и цена справа — как первый экран главной */}
-        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-          <div>
-            <Eyebrow className="text-ink-muted mb-3">Каталог</Eyebrow>
-            <h1 className="text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.95] font-medium tracking-[-0.035em]">
-              Проекты модульных домов
-            </h1>
-          </div>
-          <div className="text-ink-muted lg:pb-2">
+        {/* Шапка: заголовок, под ним пояснение и цена одной колонкой — читается сверху вниз */}
+        <div>
+          <Eyebrow className="text-ink-muted mb-3">Каталог</Eyebrow>
+          <h1 className="text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.95] font-medium tracking-[-0.035em]">
+            Проекты модульных домов
+          </h1>
+          <div className="text-ink-muted mt-5">
             <p className="text-lg">
               Дома от 15 до 120 м², у средних и больших — вариант с баней внутри. Все дома собираются в нашем
               цеху в Миассе и приезжают на участок готовыми.
             </p>
             {minPrice && (
               <p className="mt-3">
-                Цена <span className="text-brand text-xl font-semibold">от {formatPrice(minPrice)}</span> — дом
-                в комплектации «Стандарт» с террасой по проекту и монтажом.
+                Цена <span className="text-brand text-xl font-semibold">от {formatPrice(minPrice)}</span> —
+                дом в комплектации «Стандарт» с террасой по проекту и монтажом.
               </p>
             )}
           </div>
@@ -63,7 +61,11 @@ export default async function ProjectsPage() {
                 Ответьте на 4 вопроса — подберём проект и посчитаем стоимость под ключ.
               </span>
             </span>
-            <span className={button({ variant: "light", size: "lg", arrow: true }) + " shrink-0 group-open:hidden"}>
+            <span
+              className={
+                button({ variant: "light", size: "lg", arrow: true }) + " shrink-0 group-open:hidden"
+              }
+            >
               Рассчитать за 1 минуту
               <ButtonArrow tone="dark" className="size-9" />
             </span>

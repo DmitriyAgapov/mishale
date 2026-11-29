@@ -1,34 +1,29 @@
-import Image from "next/image";
-import {
-  Building2,
-  CalendarClock,
-  Check,
-  MapPin,
-  Quote,
-  ShieldCheck,
-  Snowflake,
-  Wallet,
-  X,
-} from "lucide-react";
+import Link from "next/link";
+import { Building2, CalendarClock, Check, ShieldCheck, Snowflake, Wallet, X } from "lucide-react";
 import { LeadForm } from "@/components/forms/LeadForm";
-import { Section } from "@/components/ui/Section";
+import { Eyebrow, Section } from "@/components/ui/Section";
 import { button } from "@/components/ui/button";
 import type { Case, Settings } from "@/lib/content/schemas";
 import { cn } from "@/lib/cn";
 import { PhotoGrid } from "@/components/PhotoGrid";
+import { CaseCard } from "@/components/CaseCard";
+import { ButtonArrow } from "@/components/ui/ButtonArrow";
 
 // Блоки, общие для главной, «Производства» и контактов (ТЗ §7.1)
 
 export function TrustNumbers({ settings }: { settings: Settings }) {
   if (!settings.trust.length) return null;
   return (
-    <section aria-label="Цифры о компании" className="bg-surface border-line border-y">
-      <dl className="mx-auto grid w-full max-w-(--container-site) grid-cols-2 gap-6 px-4 py-8 md:grid-cols-4 md:px-6">
+    // Цифры крупно, колонки через тонкую линию сверху — как блок цифр в образце
+    <section aria-label="Цифры о компании" className="py-8 md:py-12">
+      <dl className="mx-auto grid w-full max-w-(--container-site) grid-cols-2 gap-x-6 gap-y-8 px-4 md:grid-cols-4 md:px-6">
         {settings.trust.map((t) => (
-          <div key={t.label}>
+          <div key={t.label} className="border-ink/15 border-t pt-4">
             <dt className="sr-only">{t.label}</dt>
-            <dd className="text-brand text-2xl font-semibold md:text-4xl">{t.value}</dd>
-            <dd className="text-ink-muted mt-1">{t.label}</dd>
+            <dd className="text-[clamp(1.75rem,3.4vw,2.75rem)] leading-none font-medium tracking-tight">
+              {t.value}
+            </dd>
+            <dd className="text-ink-muted mt-2">{t.label}</dd>
           </div>
         ))}
       </dl>
@@ -46,43 +41,48 @@ export function WorkshopVsSite({
   const rows = settings.workshopVsSite;
   if (!rows.length) return null;
   return (
-    <Section title={title} lead="Почему мы собираем дома в цеху, а не на участке.">
-      {/* На телефоне — карточки, на компьютере — таблица */}
-      <div className="grid gap-4 md:hidden">
+    // Тёмный блок, как полоса каталога на главной. На телефоне — строки, на компьютере — таблица
+    <Section
+      eyebrow="Почему цех"
+      title={title}
+      lead="Почему мы собираем дома в цеху, а не на участке."
+      tone="dark"
+    >
+      <div className="grid md:hidden">
         {rows.map((r) => (
-          <div key={r.topic} className="rounded-card bg-surface shadow-card p-5">
-            <h3 className="text-h3 font-semibold">{r.topic}</h3>
+          <div key={r.topic} className="border-t border-white/15 py-5">
+            <h3 className="text-lg font-medium">{r.topic}</h3>
             <p className="mt-3 flex gap-2">
-              <Check className="text-accent mt-0.5 size-5 shrink-0" aria-label="Цех" />
+              <Check className="mt-0.5 size-5 shrink-0" aria-label="Цех" />
               {r.workshop}
             </p>
-            <p className="text-ink-muted mt-2 flex gap-2">
+            <p className="text-on-dark-muted mt-2 flex gap-2">
               <X className="mt-0.5 size-5 shrink-0" aria-label="Стройка на участке" />
               {r.site}
             </p>
           </div>
         ))}
       </div>
-      <table className="rounded-card bg-surface shadow-card hidden w-full overflow-hidden text-left md:table">
+      <table className="hidden w-full text-left md:table">
         <thead>
-          <tr className="border-line border-b">
-            <th scope="col" className="p-4" />
-            <th scope="col" className="text-brand p-4 text-lg font-semibold">
+          <tr className="border-b border-white/15">
+            <th scope="col" className="w-1/5 py-4 pr-6" />
+            <th scope="col" className="py-4 pr-6 text-lg font-medium">
               Дом из цеха МИШАЛЕ
             </th>
-            <th scope="col" className="text-ink-muted p-4 text-lg font-semibold">
+            <th scope="col" className="text-on-dark-muted py-4 text-lg font-medium">
               Стройка на участке
             </th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.topic} className="border-line border-b last:border-0">
-              <th scope="row" className="p-4 font-semibold">
+            <tr key={r.topic} className="border-b border-white/15 last:border-0">
+              <th scope="row" className="py-4 pr-6 font-medium">
                 {r.topic}
               </th>
-              <td className="p-4">{r.workshop}</td>
-              <td className="text-ink-muted p-4">{r.site}</td>
+              <td className="py-4 pr-6">{r.workshop}</td>
+              <td className="text-on-dark-muted py-4">{r.site}</td>
             </tr>
           ))}
         </tbody>
@@ -91,43 +91,87 @@ export function WorkshopVsSite({
   );
 }
 
-// Секция с формой заявки: якорь #zayavka есть на каждой странице — на него ведут кнопки шапки и панели
+// Панель с формой заявки: терракотовый блок со скруглением, слева — зачем оставлять заявку,
+// справа — форма. Якорь #zayavka есть на каждой странице — на него ведут кнопки шапки и панели
+export function FormPanel({
+  settings,
+  eyebrow = "Заявка",
+  title,
+  text,
+  children,
+}: {
+  settings: Settings;
+  eyebrow?: string;
+  title: string;
+  text: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id="zayavka" className="scroll-mt-20 py-6 md:py-10">
+      <div className="mx-auto w-full max-w-(--container-site) px-4 md:px-6">
+        <div className="bg-brand rounded-card grid gap-8 px-5 py-8 text-white md:px-10 md:py-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14">
+          <div>
+            <Eyebrow className="mb-3 text-white/70">{eyebrow}</Eyebrow>
+            <h2 className="text-h2 font-medium tracking-tight md:text-[2.5rem] md:leading-[1.1]">{title}</h2>
+            <p className="mt-3 text-lg text-white/80">{text}</p>
+            <ul className="mt-6 hidden flex-col gap-2 lg:flex">
+              {[
+                "Перезвоним в рабочее время",
+                "Ответим в WhatsApp или Telegram, если удобнее",
+                "Расчёт ни к чему не обязывает",
+              ].map((t) => (
+                <li key={t} className="flex gap-2">
+                  <Check className="mt-0.5 size-5 shrink-0 text-white/70" aria-hidden />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-white/70">Или позвоните сами</p>
+            <a
+              href={settings.phone.href}
+              data-goal="click_phone"
+              className="text-2xl font-medium tracking-tight hover:underline"
+            >
+              {settings.phone.display}
+            </a>
+          </div>
+          <div className="text-ink">{children}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function LeadSection({
   settings,
-  title = "Рассчитаем стоимость вашего дома",
-  text = "Посчитаем полную стоимость под ключ для вашего участка: дом, фундамент, доставку и подключение. Перезвоним в рабочее время.",
+  title = "Обсудим ваш дом и участок",
+  text = "Посчитаем полную стоимость под ключ: дом, фундамент, доставку и подключение.",
 }: {
   settings: Settings;
   title?: string;
   text?: string;
 }) {
   return (
-    <Section id="zayavka" tone="panel">
-      <div className="grid gap-8 md:grid-cols-2 md:items-start">
-        <div>
-          <h2 className="text-h2 font-medium tracking-tight md:text-[2.5rem] md:leading-[1.1]">{title}</h2>
-          <p className="text-ink-muted mt-3 text-lg">{text}</p>
-          <a
-            href={settings.phone.href}
-            data-goal="click_phone"
-            className="hover:text-brand mt-6 inline-block text-2xl font-semibold"
-          >
-            {settings.phone.display}
-          </a>
-        </div>
-        <LeadForm form="contact" phone={settings.phone} />
-      </div>
-    </Section>
+    <FormPanel settings={settings} title={title} text={text}>
+      <LeadForm form="contact" phone={settings.phone} />
+    </FormPanel>
   );
 }
 
 // Гарантия (ТЗ §7.2 блок 13, §7.5). Срок — из настроек; что покрывает — список, когда компания его даст
 export function Warranty({ settings }: { settings: Settings }) {
   return (
-    <Section title={`Гарантия ${settings.warrantyYears} лет по договору`}>
-      <div className="flex max-w-3xl gap-4">
-        <ShieldCheck className="text-brand size-10 shrink-0" aria-hidden />
-        <div className="text-lg">
+    // Слева срок крупно, справа что покрывает. Без бежевого фона: ниже на странице сразу идёт панель с формой
+    <Section>
+      <div className="border-ink/15 grid gap-6 border-t pt-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10">
+        <div>
+          <Eyebrow className="text-ink-muted mb-3">Гарантия</Eyebrow>
+          <h2 className="text-h2 font-medium tracking-tight md:text-[2.5rem] md:leading-[1.1]">
+            {settings.warrantyYears} лет по договору
+          </h2>
+          <ShieldCheck className="text-brand mt-6 size-10" aria-hidden />
+        </div>
+        <div className="text-lg md:pt-8">
           {settings.warrantyItems.length > 0 ? (
             <ul className="flex flex-col gap-2">
               {settings.warrantyItems.map((i) => (
@@ -154,25 +198,50 @@ export function Video({ settings }: { settings: Settings }) {
   const v = settings.video;
   if (!v) return null;
   return (
-    <Section
-      title="Как мы везём и ставим дом"
-      lead="Модули выезжают из цеха готовыми — установка на участке за 1–2 дня."
-    >
-      <figure className="max-w-4xl">
-        <video
-          controls
-          playsInline
-          muted
-          preload="none"
-          poster={v.poster ?? undefined}
-          className="rounded-card bg-ink aspect-video w-full"
-        >
-          <source src={v.file} type="video/mp4" />
-          Видео не поддерживается браузером.
-        </video>
-        <figcaption className="text-ink-muted mt-3 text-sm">{v.caption}</figcaption>
-      </figure>
-    </Section>
+    // Панель как у формы заявки (FormPanel): слева текст и этапы, справа видео — без пустого места сбоку
+    <section className="scroll-mt-20 py-6 md:py-10">
+      <div className="mx-auto w-full max-w-(--container-site) px-4 md:px-6">
+        <div className="bg-brand-soft rounded-card grid gap-8 px-5 py-8 md:px-10 md:py-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-14">
+          <div>
+            <Eyebrow className="text-ink-muted mb-3">Видео</Eyebrow>
+            <h2 className="text-h2 font-medium tracking-tight md:text-[2.5rem] md:leading-[1.1]">
+              Как мы везём и ставим дом
+            </h2>
+            <p className="text-ink-muted mt-3 text-lg">
+              Модули выезжают из цеха готовыми — установка на участке за 1–2 дня.
+            </p>
+            <ol className="mt-6 flex flex-col gap-3">
+              {[
+                "Модули собирают и отделывают в цеху",
+                "Кран грузит модули на машину",
+                "На участке модули ставят на фундамент и соединяют",
+              ].map((t, i) => (
+                <li key={t} className="flex items-baseline gap-3">
+                  <span className="text-brand w-6 shrink-0 text-sm font-semibold tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <figure>
+            <video
+              controls
+              playsInline
+              muted
+              preload="none"
+              poster={v.poster ?? undefined}
+              className="rounded-card bg-ink aspect-video w-full"
+            >
+              <source src={v.file} type="video/mp4" />
+              Видео не поддерживается браузером.
+            </video>
+            <figcaption className="text-ink-muted mt-3 text-sm">{v.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -237,97 +306,46 @@ export function Offer({ settings }: { settings: Settings }) {
   );
 }
 
-// Построенные дома и отзывы (02 §6.6). На странице проекта — только дома этого проекта
+// Построенные дома (02 §6.6): карточки как у проектов, у каждого дома своя страница.
+// На главной — все дома и ссылка на список, на странице проекта — только дома этого проекта
 export function Cases({
   settings,
   items = settings.cases,
   title = "Построенные дома",
   lead = "Дома, которые мы уже собрали и поставили.",
+  showAll = false,
 }: {
   settings: Settings;
   items?: Case[];
   title?: string;
   lead?: string;
+  // Кнопка «Все построенные дома» справа от заголовка
+  showAll?: boolean;
 }) {
   if (!items.length) return null;
   return (
-    <Section title={title} lead={lead}>
-      <div
-        className={cn(
-          "grid gap-6",
-          items.length > 1 && "md:grid-cols-2",
-          items.length > 2 && "lg:grid-cols-3",
-        )}
-      >
-        {items.map((c) => {
-          const [main, ...rest] = c.photos;
-          return (
-            <article
-              key={`${c.title}-${c.city}`}
-              className={cn(
-                "rounded-card bg-brand-soft overflow-hidden",
-                // Один дом — горизонтальная карточка, иначе фото на всю ширину страницы
-                items.length === 1 && "md:grid md:grid-cols-2",
-              )}
-            >
-              <div>
-                {main && (
-                  <div className="relative aspect-[4/3]">
-                    <Image
-                      src={main.src}
-                      alt={main.alt}
-                      fill
-                      sizes={
-                        items.length > 2
-                          ? "(min-width: 1440px) 421px, (min-width: 1216px) 373px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                          : "(min-width: 1440px) 656px, (min-width: 768px) 50vw, 100vw"
-                      }
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-                {rest.length > 0 && (
-                  <div className="grid grid-cols-3 gap-1 p-1">
-                    {rest.slice(0, 3).map((p) => (
-                      <div key={p.src} className="relative aspect-[4/3] overflow-hidden rounded">
-                        <Image
-                          src={p.src}
-                          alt={p.alt}
-                          fill
-                          sizes="(min-width: 1440px) 220px, (min-width: 768px) 15vw, 33vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-              <div className={cn("p-5", items.length === 1 && "md:p-8")}>
-                <h3 className="text-h3 font-semibold">{c.title}</h3>
-                <p className="text-ink-muted mt-1 flex items-center gap-1 text-sm">
-                  <MapPin className="size-4" aria-hidden />
-                  {c.city}, {c.date}
-                </p>
-                <p className="mt-3">{c.text}</p>
-                {c.review && (
-                  <blockquote className="border-brand mt-4 border-l-4 pl-4 italic">
-                    <Quote className="text-brand mb-1 size-5" aria-hidden />
-                    {c.review}
-                    {c.author && (
-                      <footer className="text-ink-muted mt-2 text-sm not-italic">— {c.author}</footer>
-                    )}
-                  </blockquote>
-                )}
-              </div>
-            </article>
-          );
-        })}
+    <Section
+      eyebrow="Наши дома"
+      title={title}
+      lead={lead}
+      action={
+        showAll && (
+          <Link href="/postroennye" className={button({ variant: "secondary", size: "sm", arrow: true })}>
+            Все построенные дома
+            <ButtonArrow tone="dark" className="size-7" />
+          </Link>
+        )
+      }
+    >
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((c) => (
+          <CaseCard key={c.slug} item={c} />
+        ))}
       </div>
     </Section>
   );
 }
 
-// Для бизнеса: базы отдыха, глэмпинги, предприятия (02 §6.7)
 export function Business({ settings }: { settings: Settings }) {
   const b = settings.business;
   if (!b) return null;
@@ -377,6 +395,7 @@ export function ProductionPhotos({ settings }: { settings: Settings }) {
   if (!settings.productionPhotos.length) return null;
   return (
     <Section
+      eyebrow="Производство"
       title="Наш цех"
       lead="Модули собираются под крышей, по одной технологии, и проверяются до отгрузки."
     >
@@ -391,7 +410,7 @@ export function MapBlock({ settings }: { settings: Settings }) {
   if (!a) return null;
   const point = `${a.lng},${a.lat}`;
   return (
-    <Section title="Как доехать">
+    <Section eyebrow="Цех в Миассе" title="Как доехать">
       {/* Карта на всю ширину контейнера, без адреса и описания проезда рядом (решение пользователя от 12.11.2026) */}
       <iframe
         title={`Карта: ${a.text}`}

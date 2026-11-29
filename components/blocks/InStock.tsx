@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Check, House } from "lucide-react";
+import { House } from "lucide-react";
 import { PriceDialog } from "@/components/SoonCard";
 import { Section } from "@/components/ui/Section";
 import { button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import type { Settings } from "@/lib/content/schemas";
 import { formatPrice } from "@/lib/format";
 
 // Карточка готового дома: фото и название ведут на его страницу, бронь — в окне
+// Состав («Что входит») — только на странице дома, в карточке его нет (решение пользователя от 30.11.2026)
 export function StockCard({ item, settings }: { item: StockItem; settings: Settings }) {
   const photo = item.photos[0];
   const href = stockHref(item);
@@ -48,14 +49,6 @@ export function StockCard({ item, settings }: { item: StockItem; settings: Setti
         <p className="mt-3 text-2xl font-semibold">
           {item.price ? formatPrice(item.price) : "Цена — по запросу"}
         </p>
-        <ul className="mt-4 flex flex-col gap-2">
-          {item.items.map((i) => (
-            <li key={i} className="flex gap-2">
-              <Check className="text-accent mt-0.5 size-5 shrink-0" aria-hidden />
-              {i}
-            </li>
-          ))}
-        </ul>
         <div className="mt-auto flex flex-col gap-2 pt-6">
           <PriceDialog
             title={item.title}

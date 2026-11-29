@@ -28,7 +28,6 @@ const INT = 0.12; // внутренней
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const num = (v) => String(Number(v.toFixed(2))).replace(".", ",");
-const area = (v) => `${v.toFixed(2).replace(".", ",")} м²`;
 const pts = (a) => a.reduce((s, v, i) => s + (i % 2 ? `,${v} ` : `${v}`), "");
 
 function bbox(p) {
@@ -47,7 +46,7 @@ function bbox(p) {
   return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
 }
 
-function draw(p, { label }) {
+function draw(p) {
   const b = bbox(p);
   const left = 150; // место под размеры слева
   const top = 150; // и сверху
@@ -56,7 +55,8 @@ function draw(p, { label }) {
   const S = Math.min((W - left - right) / (b.x1 - b.x0), 1500 / (b.y1 - b.y0));
   const shift = (W - left - right - (b.x1 - b.x0) * S) / 2; // центрируем узкий чертёж
   const ph = (b.y1 - b.y0) * S;
-  const footer = p.example ? 220 : 150;
+  // Подвала с названием и итогами нет: название и площади помещений выводятся рядом с планировкой на сайте
+  const footer = p.example ? 110 : 0;
   const H = Math.round(top + ph + 60 + footer);
   const X = (x) => left + shift + (x - b.x0) * S;
   const Y = (y) => top + (y - b.y0) * S;
@@ -153,20 +153,17 @@ function draw(p, { label }) {
     );
   }
 
-  // Подписи помещений: номер, название, площадь
+  // Подписи помещений: только название. Площади — в списке слева от планировки на сайте
   for (const r of p.rooms) {
     const [cx, cy] = [X(r.at[0]), Y(r.at[1])];
     const lines = r.name.split("\n");
     const lh = fs * 1.15;
-    const y0 = cy - ((lines.length - 1) * lh) / 2 - fs * 0.35;
+    const y0 = cy - ((lines.length - 1) * lh) / 2 + fs * 0.35;
     const color = r.open ? C.muted : C.ink;
     lines.forEach((l, i) =>
       out.push(
         `<text x="${cx}" y="${y0 + i * lh}" font-size="${fs}" font-weight="700" fill="${color}" text-anchor="middle">${esc(l)}</text>`,
       ),
-    );
-    out.push(
-      `<text x="${cx}" y="${y0 + lines.length * lh + 2}" font-size="${fs * 0.85}" fill="${r.open ? C.muted : C.brand}" font-weight="600" text-anchor="middle">${esc(area(r.area))}</text>`,
     );
   }
 
@@ -220,22 +217,7 @@ function draw(p, { label }) {
   if (p.axesY.length > 2) dim(false, p.axesY, 45, false);
   dim(false, p.axesY, p.axesY.length > 2 ? 100 : 55, true);
 
-  // Подвал: название, итог по площадям, пометка
-  const heated = p.rooms.filter((r) => !r.open).reduce((s, r) => s + r.area, 0);
-  const open = p.rooms.filter((r) => r.open).reduce((s, r) => s + r.area, 0);
-  const fy = H - footer + 40;
-  out.push(
-    `<line x1="60" y1="${fy - 30}" x2="${W - 60}" y2="${fy - 30}" stroke="${C.hatch}" stroke-width="2"/>`,
-  );
-  out.push(
-    `<text x="60" y="${fy + 20}" font-size="40" font-weight="800" fill="${C.ink}">${esc(p.title)}</text>`,
-  );
-  out.push(
-    `<text x="60" y="${fy + 70}" font-size="26" fill="${C.muted}">Помещения ${esc(area(heated))}${open ? ` · открытые площадки ${esc(area(open))}` : ""} · ${esc(label)}</text>`,
-  );
-  out.push(
-    `<text x="${W - 60}" y="${fy + 20}" font-size="28" font-weight="700" fill="${C.brand}" text-anchor="end">МИШАЛЕ</text>`,
-  );
+  const fy = H - footer;
 
   // Пример — крупная пометка поверх, чтобы картинку нельзя было принять за чертёж компании
   if (p.example) {
@@ -243,7 +225,7 @@ function draw(p, { label }) {
       `<g transform="rotate(-24 ${W / 2} ${top + ph / 2})" opacity="0.16"><text x="${W / 2}" y="${top + ph / 2 + 50}" font-size="150" font-weight="800" fill="${C.demo}" text-anchor="middle">СХЕМА-ПРИМЕР</text></g>`,
     );
     out.push(
-      `<rect x="60" y="${fy + 100}" width="740" height="56" rx="10" fill="${C.demo}"/><text x="82" y="${fy + 138}" font-size="26" font-weight="800" fill="#fff">СХЕМА-ПРИМЕР — нужна планировка от компании</text>`,
+      `<rect x="60" y="${fy + 20}" width="740" height="56" rx="10" fill="${C.demo}"/><text x="82" y="${fy + 58}" font-size="26" font-weight="800" fill="#fff">СХЕМА-ПРИМЕР — нужна планировка от компании</text>`,
     );
   }
 
@@ -254,8 +236,8 @@ function draw(p, { label }) {
   };
 }
 
-async function render(p, file, label) {
-  const { svg } = draw(p, { label });
+async function render(p, file) {
+  const { svg } = draw(p);
   await mkdir(path.dirname(file), { recursive: true });
   await sharp(Buffer.from(svg)).png({ palette: true, quality: 90, compressionLevel: 9 }).toFile(file);
   console.log(path.relative(root, file));
@@ -275,14 +257,14 @@ for (const [slug, p] of Object.entries(plans)) {
   if (!p.example) {
     // Настоящая планировка: картинка и список помещений — в данные проекта
     const src = `/images/projects/${slug}/plans/0/src.png`;
-    await render(p, path.join(root, "public", src), "по чертежу компании");
+    await render(p, path.join(root, "public", src));
     const f = path.join(root, "content", "projects", `${slug}.json`);
     const data = await readJson(f);
     data.plans = [{ src, alt: `Планировка: ${p.title.toLowerCase()}`, render: false, rooms: rooms(p) }];
     await writeJson(f, data);
   } else {
     const src = `/images/demo/plans/${slug}.png`;
-    await render(p, path.join(root, "public", src), "пример, чертежа компании нет");
+    await render(p, path.join(root, "public", src));
     const f = path.join(root, "content", "demo", "projects", `${slug}.json`);
     const data = await readJson(f);
     data.fill = {
@@ -308,7 +290,7 @@ for (const [slug, v] of Object.entries(banyaVariants)) {
     }),
   };
   const src = `/images/demo/plans/${slug}-s-banei.png`;
-  await render(p, path.join(root, "public", src), "пример: где может быть баня");
+  await render(p, path.join(root, "public", src));
   const f = path.join(root, "content", "demo", "projects", `${slug}.json`);
   const data = await readJson(f);
   data.banyaVariant.fill.plans = [

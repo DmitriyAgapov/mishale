@@ -1,7 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 test("все страницы запуска открываются, у каждой один H1 и форма #zayavka", async ({ page }) => {
-  for (const path of ["/", "/proekty", "/proekty/dom-45", "/proizvodstvo", "/kontakty"]) {
+  for (const path of [
+    "/",
+    "/proekty",
+    "/proekty/dom-45",
+    "/postroennye",
+    "/postroennye/dom-60-s-baney-terenkul",
+    "/proizvodstvo",
+    "/kontakty",
+  ]) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(200);
     await expect(page.locator("h1"), path).toHaveCount(1);
@@ -155,7 +163,10 @@ test("производство: 6 фото цеха сразу, остальны
   await expect(section.locator("img:visible")).toHaveCount(6);
 });
 
-test("видео монтажа на главной и «Производстве»: обложка, файл грузится по нажатию", async ({ page, request }) => {
+test("видео монтажа на главной и «Производстве»: обложка, файл грузится по нажатию", async ({
+  page,
+  request,
+}) => {
   for (const path of ["/", "/proizvodstvo"]) {
     await page.goto(path);
     const video = page.locator("video");
@@ -165,4 +176,24 @@ test("видео монтажа на главной и «Производств�
   }
   const res = await request.get("/video/montazh.mp4", { headers: { range: "bytes=0-99" } });
   expect([200, 206]).toContain(res.status());
+});
+
+test("построенные дома: карточка на главной ведёт на страницу дома с фото", async ({ page }) => {
+  await page.goto("/");
+  const block = page.getByRole("heading", { name: "Построенные дома" }).locator("xpath=ancestor::section");
+  await block.getByRole("link", { name: /Дом 60 м² с баней внутри/ }).click();
+  await expect(page).toHaveURL(/\/postroennye\/dom-60-s-baney-terenkul$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Дом 60 м² с баней внутри" })).toBeVisible();
+  // Главное фото и миниатюры открываются крупно, остальные — в блоке «Фото»
+  const hero = page.getByRole("heading", { level: 1 }).locator("xpath=ancestor::section");
+  await expect(hero.getByRole("button", { name: /Открыть фото крупно/ })).toHaveCount(5);
+  await expect(page.getByRole("heading", { name: "Фото" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Другие построенные дома" })).toBeVisible();
+  // Список всех построенных домов — в меню
+  await page
+    .getByRole("navigation", { name: "Основное меню" })
+    .getByRole("link", { name: "Построенные дома" })
+    .click();
+  await expect(page).toHaveURL(/\/postroennye$/);
+  await expect(page.locator("main a[href^='/postroennye/']:visible")).toHaveCount(3);
 });

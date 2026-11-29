@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Check } from "lucide-react";
 import type { Product } from "schema-dts";
+import { FormPanel } from "@/components/blocks/common";
 import { Delivery } from "@/components/blocks/project";
 import { StockCard } from "@/components/blocks/InStock";
 import { DemoFrame } from "@/components/demo/Demo";
@@ -13,6 +14,7 @@ import { LEAD_ANCHOR } from "@/components/layout/nav";
 import { PhotoGrid } from "@/components/PhotoGrid";
 import { Section } from "@/components/ui/Section";
 import { button } from "@/components/ui/button";
+import { ButtonArrow } from "@/components/ui/ButtonArrow";
 import { stockHref, type StockItem } from "@/lib/content";
 import type { Settings } from "@/lib/content/schemas";
 import { formatPrice, keepUnits } from "@/lib/format";
@@ -32,8 +34,13 @@ export function stockMetadata(item: StockItem): Metadata {
   };
 }
 
+const HERO_THUMBS = 4;
+
 export function StockView({ item, settings }: { item: StockItem; settings: Settings }) {
-  const [photo, ...rest] = item.photos;
+  const photo = item.photos[0];
+  // Миниатюры на первом экране, остальные фото — в блоке «Фото»
+  const thumbs = item.photos.slice(1, 1 + HERO_THUMBS);
+  const rest = item.photos.slice(1 + HERO_THUMBS);
   const others = settings.inStock.filter((x) => x.slug !== item.slug);
   const lead = `В наличии: ${item.title}`;
   const facts: Array<[string, string]> = [["Площадь", item.size]];
@@ -48,9 +55,9 @@ export function StockView({ item, settings }: { item: StockItem; settings: Setti
           { href: stockHref(item), label: item.title },
         ]}
       />
-      <section className="pt-4 pb-10 md:pb-14">
-        <div className="mx-auto grid w-full max-w-(--container-site) gap-6 px-4 md:grid-cols-[1.4fr_1fr] md:items-center md:gap-10 md:px-6">
-          {/* Рамка 4:3: вертикальное фото не вытягивает первый экран */}
+      <section className="pt-4 pb-10 md:pb-16">
+        <div className="mx-auto grid w-full max-w-(--container-site) gap-6 px-4 md:grid-cols-[1.35fr_1fr] md:gap-10 md:px-6 lg:gap-14">
+          {/* Как первый экран страницы проекта: главное фото 4:3 и миниатюры под ним */}
           <Lightbox photos={item.photos}>
             <figure className="rounded-card bg-brand-soft relative aspect-[4/3] overflow-hidden">
               {photo && <PhotoTrigger index={0} alt={photo.alt} />}
@@ -67,29 +74,51 @@ export function StockView({ item, settings }: { item: StockItem; settings: Setti
                 />
               )}
             </figure>
+            {thumbs.length > 0 && (
+              <div className="mt-3 grid grid-cols-4 gap-3">
+                {thumbs.map((t, i) => (
+                  <div key={t.src} className="relative aspect-[4/3] overflow-hidden rounded-[0.875rem]">
+                    <PhotoTrigger index={i + 1} alt={t.alt} />
+                    <Image
+                      src={t.src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 14vw, 25vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
           </Lightbox>
-          <div>
-            <p className="bg-accent mb-3 inline-block rounded-full px-3 py-1 text-sm font-semibold text-white">
+          <div className="flex flex-col">
+            <p className="bg-accent mb-3 self-start rounded-full px-3 py-1 text-sm font-semibold text-white">
               В наличии
             </p>
-            <h1 className="text-h1 font-medium tracking-tight md:text-5xl">{keepUnits(item.title)}</h1>
-            <p className="text-ink-muted mt-3 text-lg">
+            <h1 className="text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1] font-medium tracking-[-0.03em]">
+              {keepUnits(item.title)}
+            </h1>
+            <p className="text-ink-muted mt-4">
               Уже собран в нашем цеху и готов к перевозке — можно приехать и посмотреть вживую.
             </p>
-            <dl className="mt-6 grid grid-cols-2 gap-3">
+            <dl className="mt-6 grid grid-cols-2">
               {facts.map(([k, v]) => (
-                <div key={k} className="rounded-control bg-surface p-3">
+                <div key={k} className="border-ink/15 border-t py-3 pr-3">
                   <dt className="text-ink-muted text-sm">{k}</dt>
-                  <dd className="font-semibold">{v}</dd>
+                  <dd className="font-medium">{v}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-6 text-2xl font-semibold">
-              {item.price ? formatPrice(item.price) : "Цена — по запросу"}
+            <p className="rounded-control bg-brand-soft mt-4 px-4 py-3">
+              <span className="text-ink-muted block text-sm">Цена</span>
+              <span className="text-2xl font-semibold">
+                {item.price ? formatPrice(item.price) : "По запросу"}
+              </span>
             </p>
-            <div className="mt-6 flex flex-col gap-3">
-              <a href={LEAD_ANCHOR} className={button({ size: "lg" })}>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a href={LEAD_ANCHOR} className={button({ size: "lg", arrow: true })}>
                 Забронировать
+                <ButtonArrow className="size-9" />
               </a>
               {settings.whatsapp && (
                 <a
@@ -108,11 +137,11 @@ export function StockView({ item, settings }: { item: StockItem; settings: Setti
       </section>
 
       {item.items.length > 0 && (
-        <Section title="Что входит" tone="surface">
-          <ul className="flex max-w-3xl flex-col gap-3">
+        <Section eyebrow="Состав" title="Что входит" tone="panel">
+          <ul className="grid gap-x-10 md:grid-cols-2">
             {item.items.map((i) => (
-              <li key={i} className="flex gap-3 text-lg">
-                <Check className="text-accent mt-1 size-5 shrink-0" aria-hidden />
+              <li key={i} className="border-ink/15 flex gap-3 border-t py-3">
+                <Check className="text-accent mt-0.5 size-5 shrink-0" aria-hidden />
                 {i}
               </li>
             ))}
@@ -125,7 +154,7 @@ export function StockView({ item, settings }: { item: StockItem; settings: Setti
       )}
 
       {rest.length > 0 && (
-        <Section title="Фото">
+        <Section eyebrow="Галерея" title="Фото">
           <PhotoGrid photos={rest} />
         </Section>
       )}
@@ -135,7 +164,7 @@ export function StockView({ item, settings }: { item: StockItem; settings: Setti
       </DemoFrame>
 
       {others.length > 0 && (
-        <Section title="Другие дома в наличии">
+        <Section eyebrow="В наличии" title="Другие дома в наличии">
           <div className="grid gap-4 md:grid-cols-3">
             {others.map((x) => (
               <StockCard key={x.slug} item={x} settings={settings} />
@@ -144,25 +173,14 @@ export function StockView({ item, settings }: { item: StockItem; settings: Setti
         </Section>
       )}
 
-      <Section id="zayavka" tone="brand">
-        <div className="grid gap-8 md:grid-cols-2 md:items-start">
-          <div>
-            <h2 className="text-h2 font-medium tracking-tight md:text-4xl">Забронировать {item.title.toLowerCase()}</h2>
-            <p className="text-ink-muted mt-3 text-lg">
-              Готовый дом может уйти другому покупателю. Оставьте заявку — придержим его за вами, расскажем
-              про доставку на ваш участок и покажем дом в цеху.
-            </p>
-            <a
-              href={settings.phone.href}
-              data-goal="click_phone"
-              className="hover:text-brand mt-6 inline-block text-2xl font-semibold"
-            >
-              {settings.phone.display}
-            </a>
-          </div>
-          <LeadForm form="project" project={lead} phone={settings.phone} submitLabel="Забронировать" />
-        </div>
-      </Section>
+      <FormPanel
+        settings={settings}
+        eyebrow="Бронь"
+        title={`Забронировать ${item.title.toLowerCase()}`}
+        text="Готовый дом может уйти другому покупателю. Оставьте заявку — придержим его за вами, расскажем про доставку и покажем дом в цеху."
+      >
+        <LeadForm form="project" project={lead} phone={settings.phone} submitLabel="Забронировать" />
+      </FormPanel>
 
       <JsonLd<Product>
         data={{

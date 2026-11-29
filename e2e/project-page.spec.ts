@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("страница проекта", () => {
   test("первый экран, крошки и микроразметка", async ({ page }) => {
     await page.goto("/proekty/dom-45");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Модульный дом 45 м²");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Дом 45 м² · 2,5 м");
     await expect(page.getByRole("navigation", { name: "Хлебные крошки" })).toContainText("Проекты и цены");
     await expect(page).toHaveTitle(/Модульный дом 45 м² из модулей 2,5 м под ключ/);
     const ld = await page.locator('script[type="application/ld+json"]').allTextContents();

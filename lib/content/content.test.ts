@@ -32,6 +32,10 @@ describe("файлы данных и админка", () => {
     const slugs = s.inStock.map((x) => x.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const x of s.inStock) expect(x.photos.length, x.slug).toBeGreaterThan(0);
+    // Построенные дома: то же — свои страницы /postroennye/<slug>
+    const caseSlugs = s.cases.map((x) => x.slug);
+    expect(new Set(caseSlugs).size).toBe(caseSlugs.length);
+    for (const x of s.cases) expect(x.photos.length, x.slug).toBeGreaterThan(0);
   });
 
   it("размеры картинок читаются из файлов", async () => {
