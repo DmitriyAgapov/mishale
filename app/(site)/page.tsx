@@ -400,7 +400,7 @@ export default async function Home() {
           "@type": "HomeAndConstructionBusiness",
           name: site.name,
           url: site.url,
-          logo: `${site.url}/logo.svg`,
+          logo: `${site.url}/logo.png`,
           telephone: settings.phone.href.replace("tel:", ""),
           ...(settings.email ? { email: settings.email } : {}),
           areaServed: "Челябинская область",

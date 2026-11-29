@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getSettings } from "@/lib/content";
 import { nav } from "./nav";
 
-// Подвал — тёмный блок со скруглением, как в образце BARN SYSTEM. Логотип — светлая копия (public/logo-light.svg).
+// Подвал — тёмный блок со скруглением, как в образце BARN SYSTEM. Логотип — оригинал клиента (public/logo.png), как в шапке.
 export async function Footer() {
   const s = await getSettings();
   const link = "hover:text-white transition-colors";
@@ -12,7 +12,7 @@ export async function Footer() {
       <div className="bg-dark text-on-dark-muted mx-auto w-full max-w-[calc(var(--container-site)+2rem)] rounded-[1.75rem] md:rounded-[2rem]">
         <div className="mx-auto grid w-full max-w-(--container-site) gap-10 px-4 py-12 md:grid-cols-[1.2fr_1fr_1fr] md:px-6 md:py-14">
           <div>
-            <Image src="/logo-light.svg" alt="МИШАЛЕ" width={145} height={60} className="h-12 w-auto" />
+            <Image src="/logo.png" alt="МИШАЛЕ" width={145} height={60} className="h-12 w-auto" />
             <p className="mt-5 max-w-xs">Модульные каркасные дома под ключ от производителя в Миассе.</p>
           </div>
 

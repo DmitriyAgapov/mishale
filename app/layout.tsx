@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   description:
     "Модульные каркасные дома под ключ от собственного производства в Миассе. Доставка и монтаж по Челябинской области.",
-  icons: { icon: "/logo.svg" },
+  icons: { icon: "/icon.png" },
   robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 

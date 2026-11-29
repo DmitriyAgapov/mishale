@@ -15,7 +15,7 @@ export async function Header() {
       <div className="mx-auto flex h-16 w-full max-w-(--container-site) items-center gap-4 px-4 md:h-20 md:px-6">
         <Link href="/" className="shrink-0" aria-label="МИШАЛЕ — на главную">
           <Image
-            src="/logo.svg"
+            src="/logo.png"
             alt="МИШАЛЕ"
             width={116}
             height={48}

@@ -92,5 +92,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Все адреса, кроме статики Next и картинок
-  matcher: ["/((?!_next/static|_next/image|images/|logo.svg).*)"],
+  matcher: ["/((?!_next/static|_next/image|images/|logo.png|icon.png).*)"],
 };
