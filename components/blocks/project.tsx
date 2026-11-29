@@ -332,14 +332,13 @@ export function Construction({ settings }: { settings: Settings }) {
 
 export function Steps({ settings }: { settings: Settings }) {
   return (
-    <Section title="Как строим" tone="surface">
-      <ol className="grid gap-4 md:grid-cols-3">
+    <Section eyebrow="Как мы работаем" title="Как строим">
+      {/* Номера «01, 02…» и тонкая линия сверху — как нумерация в образце */}
+      <ol className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {settings.steps.map((s, i) => (
-          <li key={s.title} className="rounded-card border-line border p-5">
-            <span className="bg-brand flex size-10 items-center justify-center rounded-full text-lg font-semibold text-white">
-              {i + 1}
-            </span>
-            <h3 className="text-h3 mt-3 font-semibold">{s.title}</h3>
+          <li key={s.title} className="border-ink/15 border-t pt-5">
+            <span className="text-brand text-3xl font-medium tracking-tight">{String(i + 1).padStart(2, "0")}</span>
+            <h3 className="mt-3 text-lg font-medium">{s.title}</h3>
             <p className="text-ink-muted mt-1">{s.text}</p>
           </li>
         ))}

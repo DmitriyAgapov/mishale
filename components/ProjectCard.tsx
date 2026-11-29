@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { DemoBadge } from "@/components/demo/Demo";
 import { projectPriceFrom } from "@/lib/content";
 import type { Project } from "@/lib/content/schemas";
 import { formatArea, formatPrice, keepUnits, pluralModules } from "@/lib/format";
 
+// Карточка в стиле образца BARN SYSTEM: фото сверху, бежевый низ, цена «от» и контурная кнопка-«таблетка».
 // eager — карточка на первом экране: картинка грузится сразу, первая — с высоким приоритетом (главный кадр каталога)
 export function ProjectCard({ project, eager }: { project: Project; eager?: "first" | "visible" }) {
   const photo = project.photos[0];
@@ -14,9 +16,9 @@ export function ProjectCard({ project, eager }: { project: Project; eager?: "fir
       href={`/proekty/${project.slug}`}
       data-card
       data-p={project.purposes.join(" ")}
-      className="group rounded-card bg-surface shadow-card flex flex-col overflow-hidden transition-shadow hover:shadow-lg"
+      className="group rounded-card bg-brand-soft text-ink flex flex-col overflow-hidden"
     >
-      <div className="bg-brand-soft relative aspect-[16/10]">
+      <div className="bg-line relative aspect-[16/10] overflow-hidden">
         {photo && (
           <Image
             src={photo.src}
@@ -42,14 +44,22 @@ export function ProjectCard({ project, eager }: { project: Project; eager?: "fir
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-1 p-5">
-        <h3 className="text-h3 group-hover:text-brand font-semibold">{keepUnits(project.title)}</h3>
-        <p className="text-ink-muted">
+        <h3 className="text-lg font-medium">{keepUnits(project.title)}</h3>
+        <p className="text-ink-muted text-sm">
           {formatArea(project.params.area)} · {pluralModules(project.params.modules)}
         </p>
-        <p className="mt-auto pt-3 text-lg font-semibold">
-          {price ? `от ${formatPrice(price)}` : "Цена по запросу"}
-          <DemoBadge note={project.demo.packages ?? project.demo.priceFrom} />
-        </p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
+          <p className="font-semibold">
+            {price ? `от ${formatPrice(price)}` : "Цена по запросу"}
+            <DemoBadge note={project.demo.packages ?? project.demo.priceFrom} />
+          </p>
+          <span className="border-ink/25 group-hover:bg-dark group-hover:border-dark inline-flex items-center gap-2 rounded-full border py-1 pr-1 pl-3 text-sm transition-colors group-hover:text-white">
+            Смотреть
+            <span className="bg-dark grid size-6 place-items-center rounded-full text-white group-hover:bg-white group-hover:text-ink">
+              <ArrowRight className="size-3.5" aria-hidden />
+            </span>
+          </span>
+        </div>
       </div>
     </Link>
   );

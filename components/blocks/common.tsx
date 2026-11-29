@@ -102,10 +102,10 @@ export function LeadSection({
   text?: string;
 }) {
   return (
-    <Section id="zayavka" tone="brand">
+    <Section id="zayavka" tone="panel">
       <div className="grid gap-8 md:grid-cols-2 md:items-start">
         <div>
-          <h2 className="text-h2 font-medium tracking-tight md:text-4xl">{title}</h2>
+          <h2 className="text-h2 font-medium tracking-tight md:text-[2.5rem] md:leading-[1.1]">{title}</h2>
           <p className="text-ink-muted mt-3 text-lg">{text}</p>
           <a
             href={settings.phone.href}
@@ -265,7 +265,7 @@ export function Cases({
             <article
               key={`${c.title}-${c.city}`}
               className={cn(
-                "rounded-card bg-surface shadow-card overflow-hidden",
+                "rounded-card bg-brand-soft overflow-hidden",
                 // Один дом — горизонтальная карточка, иначе фото на всю ширину страницы
                 items.length === 1 && "md:grid md:grid-cols-2",
               )}

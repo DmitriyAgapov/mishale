@@ -13,12 +13,12 @@ export function StockCard({ item, settings }: { item: StockItem; settings: Setti
   const photo = item.photos[0];
   const href = stockHref(item);
   return (
-    <article className="rounded-card bg-surface shadow-card flex flex-col overflow-hidden">
+    <article className="rounded-card bg-brand-soft flex flex-col overflow-hidden">
       <Link
         href={href}
         tabIndex={-1}
         aria-hidden
-        className="bg-brand-soft text-brand relative flex aspect-[16/10] items-center justify-center overflow-hidden"
+        className="bg-line text-brand relative flex aspect-[16/10] items-center justify-center overflow-hidden"
       >
         {photo ? (
           // Фото — поверх рамки 16:10, как у карточек проектов: вертикальные снимки с телефона не растягивают карточку

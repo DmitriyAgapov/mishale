@@ -6,8 +6,9 @@ type Props = {
   eyebrow?: string;
   title?: string;
   lead?: string;
-  // dark — тёмный блок со скруглением внутри страницы, как полоса каталога в образце
-  tone?: "default" | "surface" | "brand" | "dark";
+  // dark — тёмный блок со скруглением внутри страницы, как полоса каталога в образце;
+  // panel — бежевая панель со скруглением (полоса с формой заявки в образце)
+  tone?: "default" | "surface" | "brand" | "dark" | "panel";
   // Справа от заголовка: например, кнопка «Смотреть все проекты»
   action?: React.ReactNode;
   className?: string;
@@ -47,6 +48,16 @@ export function Section({ id, eyebrow, title, lead, tone = "default", action, cl
           <div className="bg-dark rounded-[1.75rem] px-4 py-10 text-white md:rounded-[2rem] md:px-8 md:py-14">
             {body}
           </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (tone === "panel") {
+    return (
+      <section id={id} className={cn("scroll-mt-20 py-6 md:py-10", className)}>
+        <div className={container}>
+          <div className="bg-brand-soft rounded-card px-4 py-10 md:px-10 md:py-12">{body}</div>
         </div>
       </section>
     );
