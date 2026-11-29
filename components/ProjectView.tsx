@@ -26,7 +26,7 @@ import { Section } from "@/components/ui/Section";
 import { projectHref, projectPriceFrom } from "@/lib/content";
 import type { Project, Settings } from "@/lib/content/schemas";
 import { cn } from "@/lib/cn";
-import { formatArea, formatPrice, pluralModules } from "@/lib/format";
+import { formatArea, formatPrice, pluralModules, searchName } from "@/lib/format";
 import { site } from "@/lib/site";
 
 // Один шаблон для страницы проекта и для его варианта с баней внутри (ТЗ §7.4)
@@ -36,10 +36,10 @@ export function projectMetadata(p: Project, href: string): Metadata {
   // Шаблон из 02 §5.5; поля seo в JSON переопределяют
   const title =
     p.seo.title ??
-    `${p.title} под ключ — ${price ? `цена от ${formatPrice(price)}` : "цена и планировка"}, Миасс`;
+    `${searchName(p.title)} под ключ — ${price ? `цена от ${formatPrice(price)}` : "цена и планировка"}, Миасс`;
   const description =
     p.seo.description ??
-    `${p.title}: ${pluralModules(p.params.modules)}, ${formatArea(p.params.area)}. Производство в собственном цеху в Миассе, гарантия 5 лет, монтаж по Челябинской области.`;
+    `${searchName(p.title)}: ${pluralModules(p.params.modules)}, ${formatArea(p.params.area)}. Производство в собственном цеху в Миассе, гарантия 5 лет, монтаж по Челябинской области.`;
   return {
     title,
     description,

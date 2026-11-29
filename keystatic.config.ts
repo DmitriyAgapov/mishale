@@ -118,6 +118,11 @@ export default config({
             modules: fields.integer({ label: "Модулей", validation: { isRequired: true, min: 1 } }),
             moduleSize: text("Размер модуля", "Например: 2,5 × 6 м"),
             ceiling: fields.number({ label: "Высота потолков, м", step: 0.01 }),
+            moduleWidth: fields.number({
+              label: "Ширина модуля, м",
+              description: "2,5 или 3 — входит в название: «Дом 54 м² · 3 м»",
+              step: 0.5,
+            }),
             productionWeeks: text("Срок производства, недель", "Пусто — общий срок из настроек"),
           },
           { label: "Параметры" },

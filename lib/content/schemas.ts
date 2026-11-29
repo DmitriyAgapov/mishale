@@ -77,6 +77,8 @@ export const projectSchema = z.object({
     area: z.number().positive(),
     modules: z.number().int().positive(),
     moduleSize: z.string().nullable().default(null),
+    // Ширина модуля, м: 2,5 или 3. Входит в название дома — «Дом 54 м² · 3 м» (решение пользователя от 29.11.2026)
+    moduleWidth: z.number().positive().nullable().default(null),
     ceiling: z.number().positive().nullable().default(null),
     productionWeeks: z.string().nullable().default(null),
   }),

@@ -12,8 +12,8 @@ const base: LeadInput = {
   phone: "8 (912) 345-67-89",
   consent: true,
   startedAt: now - 10_000,
-  project: "Модульный дом 60 м²",
-  package: "Под ключ",
+  project: "Дом 60 м² · 2,5 м",
+  package: "Стандарт",
   options: ["Терраса"],
   utm: { source: "yandex", medium: "cpc", campaign: "gornozavodsk" },
 };
@@ -59,6 +59,18 @@ describe("защита от спама", () => {
   });
 });
 
+describe("название заявки", () => {
+  it("без комплектации — только дом, своя комплектация — через запятую", () => {
+    const cfg = { apiKey: "k", columnId: "c" };
+    expect(yougileTaskBody(parse({ package: undefined }), cfg).title).toBe(
+      "Заявка по проекту — Дом 60 м² · 2,5 м — Иван",
+    );
+    expect(yougileTaskBody(parse({ package: "Своя комплектация" }), cfg).title).toBe(
+      "Заявка по проекту — Дом 60 м² · 2,5 м, своя комплектация — Иван",
+    );
+  });
+});
+
 describe("YouGile", () => {
   it("собирает задачу с названием, колонкой и стикером источника", () => {
     const body = yougileTaskBody(parse(), {
@@ -67,7 +79,7 @@ describe("YouGile", () => {
       sourceStickerId: "st-source",
       sourceStates: { direct: "state-direct" },
     });
-    expect(body.title).toBe("Заявка по проекту — Модульный дом 60 м² — Иван");
+    expect(body.title).toBe("Заявка по проекту — Дом 60 м² · 2,5 м Стандарт — Иван");
     expect(body.columnId).toBe("col-1");
     expect(body.stickers).toEqual({ "st-source": "state-direct" });
     expect(body.description).toContain("Телефон: +79123456789");

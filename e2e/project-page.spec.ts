@@ -5,7 +5,7 @@ test.describe("страница проекта", () => {
     await page.goto("/proekty/dom-45");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Модульный дом 45 м²");
     await expect(page.getByRole("navigation", { name: "Хлебные крошки" })).toContainText("Проекты и цены");
-    await expect(page).toHaveTitle(/Модульный дом 45 м² под ключ/);
+    await expect(page).toHaveTitle(/Модульный дом 45 м² из модулей 2,5 м под ключ/);
     const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(ld.some((t) => t.includes('"@type":"Product"'))).toBe(true);
     expect(ld.some((t) => t.includes('"@type":"BreadcrumbList"'))).toBe(true);

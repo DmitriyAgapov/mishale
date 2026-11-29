@@ -7,8 +7,16 @@ const messengerTitles: Record<Lead["messenger"], string> = {
   max: "MAX",
 };
 
+// Полное имя дома в заявке — с комплектацией: «Дом 54 м² · 3 м Стандарт» (решение пользователя от 29.11.2026)
+function projectWithPackage(lead: Lead): string | undefined {
+  if (!lead.project || !lead.package) return lead.project;
+  return lead.package === "Своя комплектация"
+    ? `${lead.project}, своя комплектация`
+    : `${lead.project} ${lead.package}`;
+}
+
 export function leadTitle(lead: Lead): string {
-  const parts = [formTitles[lead.form], lead.project, lead.name].filter(Boolean);
+  const parts = [formTitles[lead.form], projectWithPackage(lead), lead.name].filter(Boolean);
   return parts.join(" — ");
 }
 

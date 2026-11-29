@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatArea, formatPrice, keepUnits, maskPhone, pluralModules } from "./format";
+import { formatArea, formatPrice, keepUnits, maskPhone, pluralModules, searchName } from "./format";
 
 const N = " ";
 
@@ -28,6 +28,12 @@ describe("форматирование", () => {
     expect(maskPhone("8912")).toBe("+7 (912)");
     expect(maskPhone("89123456789")).toBe("+7 (912) 345-67-89");
     expect(maskPhone("+7 912 345 67 89 00")).toBe("+7 (912) 345-67-89");
+  });
+
+  it("разворачивает название дома для поисковиков", () => {
+    expect(searchName("Дом 54 м² · 3 м")).toBe("Модульный дом 54 м² из модулей 3 м");
+    expect(searchName("Дом 45 м² · 2,5 м с баней")).toBe("Модульный дом 45 м² из модулей 2,5 м с баней");
+    expect(searchName("Модульная баня 22 м²")).toBe("Модульная баня 22 м²");
   });
 
   it("склеивает число с единицей", () => {

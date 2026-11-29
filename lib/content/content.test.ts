@@ -124,7 +124,7 @@ describe("вариант с баней", () => {
       ...base,
       banyaVariant: { ...base.banyaVariant!, published: true, area: 66, priceFrom: 3_000_000, photos: [] },
     })!;
-    expect(v.title).toBe("Модульный дом 45 м² с баней");
+    expect(v.title).toBe("Дом 45 м² · 2,5 м с баней");
     expect(v.params.area).toBe(66);
     expect(v.priceFrom).toBe(3_000_000);
     expect(v.plans).toEqual([]);

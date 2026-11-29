@@ -1,12 +1,13 @@
 {
-  "title": "Модульный дом 30 м²",
+  "title": "Дом 30 м² · 2,5 м",
   "published": true,
   "order": 3,
   "category": "small",
   "params": {
     "area": 30,
     "modules": 2,
-    "moduleSize": "2,5 × 6 м"
+    "moduleSize": "2,5 × 6 м",
+    "moduleWidth": 2.5
   },
   "purposes": [
     "dacha",
