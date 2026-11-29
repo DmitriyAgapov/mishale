@@ -119,7 +119,7 @@ export function LeadForm({
     return (
       <div role="status" className={cn("rounded-card bg-surface shadow-card p-6", className)}>
         <CheckCircle2 className="text-success size-10" aria-hidden />
-        <p className="text-h3 mt-3 font-extrabold">Заявка отправлена</p>
+        <p className="text-h3 mt-3 font-semibold">Заявка отправлена</p>
         <p className="text-ink-muted mt-2">
           Перезвоним в рабочее время. Если срочно — звоните: {phone.display}.
         </p>
@@ -190,7 +190,7 @@ export function LeadForm({
           ).map(([value, label]) => (
             <label key={value} className="cursor-pointer">
               <input type="radio" value={value} className="peer sr-only" {...register("messenger")} />
-              <span className="rounded-control border-line peer-checked:border-brand peer-checked:bg-brand-soft peer-focus-visible:outline-brand inline-flex min-h-11 items-center border px-4 peer-focus-visible:outline-3">
+              <span className="border-ink/20 peer-checked:border-dark peer-checked:bg-dark peer-focus-visible:outline-brand inline-flex min-h-11 items-center rounded-full border px-4 peer-checked:text-white peer-focus-visible:outline-3">
                 {label}
               </span>
             </label>

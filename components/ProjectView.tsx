@@ -49,21 +49,21 @@ export function projectMetadata(p: Project, href: string): Metadata {
 }
 
 function VariantSwitch({ base, withBanya }: { base: Project; withBanya: boolean }) {
-  const item = "flex-1 rounded-control px-4 py-2 text-center font-semibold";
+  const item = "flex-1 rounded-full px-4 py-2 text-center font-medium";
   return (
     <nav aria-label="Вариант дома" className="mx-auto w-full max-w-(--container-site) px-4 pt-4 md:px-6">
-      <div className="border-line bg-surface inline-flex w-full max-w-md gap-1 rounded-[calc(var(--radius-control)+4px)] border p-1">
+      <div className="border-ink/15 inline-flex w-full max-w-md gap-1 rounded-full border p-1">
         <Link
           href={projectHref(base)}
           aria-current={!withBanya ? "page" : undefined}
-          className={cn(item, !withBanya ? "bg-brand text-white" : "hover:text-brand")}
+          className={cn(item, !withBanya ? "bg-dark text-white" : "hover:text-brand")}
         >
           Без бани
         </Link>
         <Link
           href={projectHref(base, true)}
           aria-current={withBanya ? "page" : undefined}
-          className={cn(item, withBanya ? "bg-brand text-white" : "hover:text-brand")}
+          className={cn(item, withBanya ? "bg-dark text-white" : "hover:text-brand")}
         >
           С баней внутри
         </Link>
@@ -164,7 +164,7 @@ export function ProjectView({ base, project, withBanya, settings, all }: Props) 
       <Section id="zayavka" tone="brand">
         <div className="grid gap-8 md:grid-cols-2 md:items-start">
           <div>
-            <h2 className="text-h2 font-extrabold md:text-4xl">
+            <h2 className="text-h2 font-medium tracking-tight md:text-4xl">
               Получите смету на {project.title.toLowerCase()}
             </h2>
             <p className="text-ink-muted mt-3 text-lg">
@@ -174,7 +174,7 @@ export function ProjectView({ base, project, withBanya, settings, all }: Props) 
             <a
               href={settings.phone.href}
               data-goal="click_phone"
-              className="hover:text-brand mt-6 inline-block text-2xl font-extrabold"
+              className="hover:text-brand mt-6 inline-block text-2xl font-semibold"
             >
               {settings.phone.display}
             </a>

@@ -20,7 +20,7 @@ export default async function ConsentPage() {
       <Breadcrumbs items={[{ href: "/soglasie", label: "Согласие на обработку персональных данных" }]} />
       <Section className="pt-6 md:pt-8">
         <article className="prose-legal flex max-w-3xl flex-col gap-4 text-lg">
-          <h1 className="text-h1 font-extrabold md:text-4xl">Согласие на обработку персональных данных</h1>
+          <h1 className="text-h1 font-medium tracking-tight md:text-4xl">Согласие на обработку персональных данных</h1>
           <p className="text-ink-muted">Редакция от {LEGAL_EDITION}</p>
           <p>
             Отмечая галочку «Даю согласие на обработку персональных данных» и отправляя форму на сайте

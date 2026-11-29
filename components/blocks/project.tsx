@@ -55,17 +55,17 @@ export function ProjectHero({ project, settings }: { project: Project; settings:
               {project.stock.deliveryWeeks ? `, поставка за ${project.stock.deliveryWeeks} нед.` : ""}
             </p>
           )}
-          <h1 className="text-h1 font-extrabold md:text-5xl">{keepUnits(project.title)}</h1>
+          <h1 className="text-h1 font-medium tracking-tight md:text-5xl">{keepUnits(project.title)}</h1>
           {project.summary && <p className="text-ink-muted mt-3 text-lg">{project.summary}</p>}
           <dl className="mt-6 grid grid-cols-2 gap-3">
             {facts.map(([k, v]) => (
               <div key={k} className="rounded-control bg-surface p-3">
                 <dt className="text-ink-muted text-sm">{k}</dt>
-                <dd className="font-extrabold">{v}</dd>
+                <dd className="font-semibold">{v}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-6 text-2xl font-extrabold">
+          <p className="mt-6 text-2xl font-semibold">
             {price ? `от ${formatPrice(price)}` : "Цена — по запросу"}
             <DemoBadge note={project.demo.packages ?? project.demo.priceFrom} />
           </p>
@@ -99,7 +99,7 @@ export function SuitableFor({ project }: { project: Project }) {
       <ul className="grid gap-4 md:grid-cols-3">
         {project.suitableFor.map((s) => (
           <li key={s.title} className="rounded-card border-line border p-5">
-            <h3 className="text-h3 font-extrabold">{s.title}</h3>
+            <h3 className="text-h3 font-semibold">{s.title}</h3>
             <p className="text-ink-muted mt-2">{s.text}</p>
           </li>
         ))}
@@ -166,8 +166,8 @@ export function Packages({ project }: { project: Project }) {
       <div className="grid gap-4 md:grid-cols-3">
         {project.packages.map((p) => (
           <article key={p.name} className="rounded-card border-line flex flex-col border p-5">
-            <h3 className="text-h3 font-extrabold">{p.name}</h3>
-            <p className="mt-2 text-2xl font-extrabold">{p.price ? formatPrice(p.price) : "По запросу"}</p>
+            <h3 className="text-h3 font-semibold">{p.name}</h3>
+            <p className="mt-2 text-2xl font-semibold">{p.price ? formatPrice(p.price) : "По запросу"}</p>
             {p.priceDate && (
               <p className="text-ink-muted text-sm">
                 Цена действует с {new Date(p.priceDate).toLocaleDateString("ru-RU")}
@@ -196,7 +196,7 @@ export function Packages({ project }: { project: Project }) {
           )}
         >
           <div>
-            <h3 className="text-h3 font-extrabold">Своя комплектация</h3>
+            <h3 className="text-h3 font-semibold">Своя комплектация</h3>
             <p className="text-ink-muted mt-2">Соберём состав под ваши задачи и бюджет.</p>
           </div>
           <div className={cn("mt-auto pt-6", wide && "md:mt-0 md:w-72 md:shrink-0 md:pt-0")}>
@@ -243,7 +243,7 @@ export function IncludedExtra({ project }: { project: Project }) {
         </ul>
         {project.extra.length > 0 && (
           <div>
-            <h3 className="font-extrabold">Оплачивается отдельно</h3>
+            <h3 className="font-semibold">Оплачивается отдельно</h3>
             <ul className="mt-2 flex flex-col gap-2">
               {project.extra.map((i) => (
                 <li key={i} className="text-ink-muted flex gap-2">
@@ -278,8 +278,8 @@ export function CalcExample({ project }: { project: Project }) {
         </tbody>
         <tfoot>
           <tr>
-            <td className="py-3 text-lg font-extrabold">Итого</td>
-            <td className="py-3 text-right text-lg font-extrabold whitespace-nowrap">
+            <td className="py-3 text-lg font-semibold">Итого</td>
+            <td className="py-3 text-right text-lg font-semibold whitespace-nowrap">
               {formatPrice(c.total)}
             </td>
           </tr>
@@ -314,7 +314,7 @@ export function Construction({ settings }: { settings: Settings }) {
       <div className="grid gap-4 md:grid-cols-3">
         {settings.construction.map((g) => (
           <div key={g.title} className="rounded-card bg-surface shadow-card p-5">
-            <h3 className="text-h3 font-extrabold">{g.title}</h3>
+            <h3 className="text-h3 font-semibold">{g.title}</h3>
             <ul className="text-ink-muted mt-3 flex flex-col gap-2">
               {g.items.map((i) => (
                 <li key={i} className="flex gap-2">
@@ -336,10 +336,10 @@ export function Steps({ settings }: { settings: Settings }) {
       <ol className="grid gap-4 md:grid-cols-3">
         {settings.steps.map((s, i) => (
           <li key={s.title} className="rounded-card border-line border p-5">
-            <span className="bg-brand flex size-10 items-center justify-center rounded-full text-lg font-extrabold text-white">
+            <span className="bg-brand flex size-10 items-center justify-center rounded-full text-lg font-semibold text-white">
               {i + 1}
             </span>
-            <h3 className="text-h3 mt-3 font-extrabold">{s.title}</h3>
+            <h3 className="text-h3 mt-3 font-semibold">{s.title}</h3>
             <p className="text-ink-muted mt-1">{s.text}</p>
           </li>
         ))}

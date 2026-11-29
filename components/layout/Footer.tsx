@@ -3,60 +3,68 @@ import Link from "next/link";
 import { getSettings } from "@/lib/content";
 import { nav } from "./nav";
 
+// Подвал — тёмный блок со скруглением, как в образце BARN SYSTEM. Логотип — светлая копия (public/logo-light.svg).
 export async function Footer() {
   const s = await getSettings();
+  const link = "hover:text-white transition-colors";
   return (
-    <footer className="border-line bg-surface mt-auto border-t pb-24 md:pb-0">
-      <div className="mx-auto grid w-full max-w-(--container-site) gap-8 px-4 py-12 md:grid-cols-3 md:px-6">
-        <div>
-          <Image src="/logo.svg" alt="МИШАЛЕ" width={145} height={60} className="h-14 w-auto" />
-          <p className="text-ink-muted mt-4">Модульные каркасные дома под ключ от производителя в Миассе.</p>
-        </div>
+    <footer className="mt-auto px-2 pb-24 md:px-4 md:pb-4">
+      <div className="bg-dark text-on-dark-muted mx-auto w-full max-w-[calc(var(--container-site)+2rem)] rounded-[1.75rem] md:rounded-[2rem]">
+        <div className="mx-auto grid w-full max-w-(--container-site) gap-10 px-4 py-12 md:grid-cols-[1.2fr_1fr_1fr] md:px-6 md:py-14">
+          <div>
+            <Image src="/logo-light.svg" alt="МИШАЛЕ" width={145} height={60} className="h-12 w-auto" />
+            <p className="mt-5 max-w-xs">Модульные каркасные дома под ключ от производителя в Миассе.</p>
+          </div>
 
-        <nav aria-label="Разделы сайта" className="flex flex-col gap-3">
-          <Link href="/" className="hover:text-brand font-semibold">
-            Главная
-          </Link>
-          {nav.map((i) => (
-            <Link key={i.href} href={i.href} className="hover:text-brand font-semibold">
-              {i.label}
+          <nav aria-label="Разделы сайта" className="flex flex-col gap-3">
+            <Link href="/" className={`text-white ${link}`}>
+              Главная
             </Link>
-          ))}
-          <Link href="/politika" className="text-ink-muted hover:text-brand">
-            Политика обработки персональных данных
-          </Link>
-          <Link href="/soglasie" className="text-ink-muted hover:text-brand">
-            Согласие на обработку персональных данных
-          </Link>
-        </nav>
+            {nav.map((i) => (
+              <Link key={i.href} href={i.href} className={`text-white ${link}`}>
+                {i.label}
+              </Link>
+            ))}
+            <Link href="/politika" className={`mt-3 text-sm ${link}`}>
+              Политика обработки персональных данных
+            </Link>
+            <Link href="/soglasie" className={`text-sm ${link}`}>
+              Согласие на обработку персональных данных
+            </Link>
+          </nav>
 
-        <address className="flex flex-col gap-2 not-italic">
-          <a href={s.phone.href} className="hover:text-brand text-xl font-extrabold">
-            {s.phone.display}
-          </a>
-          {s.email && (
-            <a href={`mailto:${s.email}`} className="hover:text-brand">
-              {s.email}
+          <address className="flex flex-col gap-2 not-italic">
+            <a href={s.phone.href} className="text-xl font-medium text-white hover:text-white/80">
+              {s.phone.display}
             </a>
-          )}
-          {s.whatsapp && (
-            <a href={s.whatsapp} target="_blank" rel="noopener" className="hover:text-brand">
-              Написать в WhatsApp
-            </a>
-          )}
-          {s.vk && (
-            <a href={s.vk} target="_blank" rel="noopener" className="hover:text-brand">
-              Мы ВКонтакте
-            </a>
-          )}
-          {s.address && <span>{s.address.text}</span>}
-          {s.workHours && <span className="text-ink-muted">{s.workHours}</span>}
-          {s.legal && (
-            <span className="text-ink-muted mt-2 text-sm">
-              {s.legal.name}, ИНН {s.legal.inn}, ОГРН {s.legal.ogrn}
-            </span>
-          )}
-        </address>
+            {s.email && (
+              <a href={`mailto:${s.email}`} className={link}>
+                {s.email}
+              </a>
+            )}
+            {(s.whatsapp || s.vk) && (
+              <span className="flex flex-wrap gap-x-5 gap-y-2">
+                {s.whatsapp && (
+                  <a href={s.whatsapp} target="_blank" rel="noopener" className={`underline underline-offset-4 ${link}`}>
+                    WhatsApp
+                  </a>
+                )}
+                {s.vk && (
+                  <a href={s.vk} target="_blank" rel="noopener" className={`underline underline-offset-4 ${link}`}>
+                    ВКонтакте
+                  </a>
+                )}
+              </span>
+            )}
+            {s.address && <span className="mt-2">{s.address.text}</span>}
+            {s.workHours && <span>{s.workHours}</span>}
+            {s.legal && (
+              <span className="mt-2 text-sm">
+                {s.legal.name}, ИНН {s.legal.inn}, ОГРН {s.legal.ogrn}
+              </span>
+            )}
+          </address>
+        </div>
       </div>
     </footer>
   );

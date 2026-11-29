@@ -21,7 +21,7 @@ export default async function ContactsPage() {
     <>
       <Breadcrumbs items={[{ href: "/kontakty", label: "Контакты" }]} />
       <Section className="pt-6 md:pt-8">
-        <h1 className="text-h1 font-extrabold md:text-5xl">Контакты</h1>
+        <h1 className="text-h1 font-medium tracking-tight md:text-5xl">Контакты</h1>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <div className="rounded-card bg-surface shadow-card flex flex-col gap-4 p-6">
             <div>
@@ -29,7 +29,7 @@ export default async function ContactsPage() {
               <a
                 href={s.phone.href}
                 data-goal="click_phone"
-                className="hover:text-brand text-2xl font-extrabold"
+                className="hover:text-brand text-2xl font-semibold"
               >
                 {s.phone.display}
               </a>

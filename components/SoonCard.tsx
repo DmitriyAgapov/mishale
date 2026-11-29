@@ -49,7 +49,7 @@ export function PriceDialog({
       >
         <div className="bg-surface p-6">
           <div className="mb-4 flex items-start justify-between gap-4">
-            <h2 className="text-h3 font-extrabold">{title}</h2>
+            <h2 className="text-h3 font-semibold">{title}</h2>
             <button
               type="button"
               aria-label="Закрыть"
@@ -81,7 +81,7 @@ export function SoonCard({ title, purposes, phone }: { title: string; purposes: 
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-1 p-5">
-        <h3 className="text-h3 font-extrabold">{title}</h3>
+        <h3 className="text-h3 font-semibold">{title}</h3>
         <p className="text-ink-muted">Готовим страницу проекта. Цену и планировку пришлём по запросу.</p>
         <div className="mt-auto pt-4">
           <PriceDialog
@@ -107,7 +107,7 @@ export function BanyaVariantHint({ project, phone }: { project: { title: string 
           <div className="flex gap-3">
             <Bath className="text-brand size-8 shrink-0" aria-hidden />
             <div>
-              <p className="font-extrabold">Есть вариант с баней внутри</p>
+              <p className="font-semibold">Есть вариант с баней внутри</p>
               <p className="text-ink-muted">
                 Парная и моечная в самом доме — без отдельной постройки на участке.
               </p>

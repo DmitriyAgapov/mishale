@@ -46,7 +46,7 @@ export default async function MissingPage() {
     <>
       <Breadcrumbs items={[{ href: DEMO_PAGE, label: "Чего не хватает" }]} />
       <Section className="pt-6 md:pt-8">
-        <h1 className="text-h1 font-extrabold md:text-5xl">Чего не хватает для запуска</h1>
+        <h1 className="text-h1 font-medium tracking-tight md:text-5xl">Чего не хватает для запуска</h1>
         <p className="text-ink-muted mt-4 max-w-3xl text-lg">
           На тестовом сайте вместо недостающих данных стоят примеры — они отмечены жёлтым. Ниже — что нужно от
           компании, зачем это на сайте и где оно появится. Номер раздела — из списка вопросов к компании. Как
@@ -57,7 +57,7 @@ export default async function MissingPage() {
           {list.map((r, i) => (
             <li key={r.need} className="rounded-card bg-surface shadow-card p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="text-h3 font-extrabold">
+                <h2 className="text-h3 font-semibold">
                   {i + 1}. {r.title ?? r.need}
                 </h2>
                 {r.ask && <span className="text-ink-muted text-sm">Вопросы к компании, {r.ask}</span>}

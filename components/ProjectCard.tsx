@@ -42,11 +42,11 @@ export function ProjectCard({ project, eager }: { project: Project; eager?: "fir
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-1 p-5">
-        <h3 className="text-h3 group-hover:text-brand font-extrabold">{keepUnits(project.title)}</h3>
+        <h3 className="text-h3 group-hover:text-brand font-semibold">{keepUnits(project.title)}</h3>
         <p className="text-ink-muted">
           {formatArea(project.params.area)} · {pluralModules(project.params.modules)}
         </p>
-        <p className="mt-auto pt-3 text-lg font-extrabold">
+        <p className="mt-auto pt-3 text-lg font-semibold">
           {price ? `от ${formatPrice(price)}` : "Цена по запросу"}
           <DemoBadge note={project.demo.packages ?? project.demo.priceFrom} />
         </p>

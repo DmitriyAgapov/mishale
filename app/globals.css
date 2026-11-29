@@ -1,19 +1,24 @@
 @import "tailwindcss";
 
 /*
-  Токены дизайна. Названия совпадают с будущими переменными Figma.
-  Фирменный цвет — из логотипа (силуэт дома, #894720).
+  Токены дизайна. Ориентир редизайна (этап 19) — BARN SYSTEM: светлый тёплый фон, бежевые карточки,
+  графит для кнопок и тёмных блоков. Фирменный коричневый из логотипа (#894720) — для цен и акцентов.
 */
 @theme {
   /* Цвета */
-  --color-bg: #faf7f2;
+  --color-bg: #f4f1eb;
   --color-surface: #ffffff;
-  --color-ink: #1f1a16;
-  --color-ink-muted: #5c534b;
-  --color-line: #e7dfd4;
+  --color-ink: #1c1b19;
+  --color-ink-muted: #625b53;
+  --color-line: #dcd5ca;
   --color-brand: #894720;
   --color-brand-hover: #6f3818;
-  --color-brand-soft: #f3e6dc;
+  /* Бежевые карточки и полосы (в образце — «Готовые проекты», форма заявки) */
+  --color-brand-soft: #e9e3d8;
+  /* Тёмные блоки: полоса каталога, подвал, основные кнопки */
+  --color-dark: #1f1e1c;
+  --color-dark-soft: #2c2a27;
+  --color-on-dark-muted: #b5aea4;
   --color-accent: #2f6b3a;
   --color-whatsapp: #17773f;
   --color-success: #2f6b3a;
@@ -25,20 +30,21 @@
   --color-demo-on: #ffffff;
 
   /* Шрифты */
-  --font-sans: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-onest), system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Размеры текста: мобильные значения, крупнее — через md: */
-  --text-h1: 2rem;
-  --text-h1--line-height: 1.15;
-  --text-h2: 1.625rem;
-  --text-h2--line-height: 1.2;
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 1.05;
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 1.15;
   --text-h3: 1.25rem;
   --text-h3--line-height: 1.3;
 
   /* Радиусы и тени */
-  --radius-card: 1rem;
+  --radius-card: 1.25rem;
   --radius-control: 0.75rem;
-  --shadow-card: 0 1px 2px rgb(31 26 22 / 0.06), 0 4px 16px rgb(31 26 22 / 0.06);
+  /* Карточки в образце плоские — тень едва заметна */
+  --shadow-card: 0 1px 2px rgb(28 27 25 / 0.05);
 
   /* Ширина контента: 76rem до 1440 px, с 1440 px — 85rem (задаётся в @layer base) и дальше не растёт */
   --container-site: 76rem;
@@ -91,7 +97,7 @@
   .prose-legal h2 {
     margin-top: 1rem;
     font-size: var(--text-h3);
-    font-weight: 800;
+    font-weight: 600;
   }
   .prose-legal ul {
     list-style: disc;

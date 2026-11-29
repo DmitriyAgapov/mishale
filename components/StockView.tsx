@@ -72,7 +72,7 @@ export function StockView({ item, settings }: { item: StockItem; settings: Setti
             <p className="bg-accent mb-3 inline-block rounded-full px-3 py-1 text-sm font-semibold text-white">
               В наличии
             </p>
-            <h1 className="text-h1 font-extrabold md:text-5xl">{keepUnits(item.title)}</h1>
+            <h1 className="text-h1 font-medium tracking-tight md:text-5xl">{keepUnits(item.title)}</h1>
             <p className="text-ink-muted mt-3 text-lg">
               Уже собран в нашем цеху и готов к перевозке — можно приехать и посмотреть вживую.
             </p>
@@ -80,11 +80,11 @@ export function StockView({ item, settings }: { item: StockItem; settings: Setti
               {facts.map(([k, v]) => (
                 <div key={k} className="rounded-control bg-surface p-3">
                   <dt className="text-ink-muted text-sm">{k}</dt>
-                  <dd className="font-extrabold">{v}</dd>
+                  <dd className="font-semibold">{v}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-6 text-2xl font-extrabold">
+            <p className="mt-6 text-2xl font-semibold">
               {item.price ? formatPrice(item.price) : "Цена — по запросу"}
             </p>
             <div className="mt-6 flex flex-col gap-3">
@@ -147,7 +147,7 @@ export function StockView({ item, settings }: { item: StockItem; settings: Setti
       <Section id="zayavka" tone="brand">
         <div className="grid gap-8 md:grid-cols-2 md:items-start">
           <div>
-            <h2 className="text-h2 font-extrabold md:text-4xl">Забронировать {item.title.toLowerCase()}</h2>
+            <h2 className="text-h2 font-medium tracking-tight md:text-4xl">Забронировать {item.title.toLowerCase()}</h2>
             <p className="text-ink-muted mt-3 text-lg">
               Готовый дом может уйти другому покупателю. Оставьте заявку — придержим его за вами, расскажем
               про доставку на ваш участок и покажем дом в цеху.
@@ -155,7 +155,7 @@ export function StockView({ item, settings }: { item: StockItem; settings: Setti
             <a
               href={settings.phone.href}
               data-goal="click_phone"
-              className="hover:text-brand mt-6 inline-block text-2xl font-extrabold"
+              className="hover:text-brand mt-6 inline-block text-2xl font-semibold"
             >
               {settings.phone.display}
             </a>

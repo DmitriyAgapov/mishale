@@ -30,7 +30,7 @@ export default async function ProductionPage() {
     <>
       <Breadcrumbs items={[{ href: "/proizvodstvo", label: "Производство" }]} />
       <Section className="pt-6 md:pt-8">
-        <h1 className="text-h1 max-w-4xl font-extrabold md:text-5xl">
+        <h1 className="text-h1 max-w-4xl font-medium tracking-tight md:text-5xl">
           Собственный крытый цех 3 000 м² в Миассе
         </h1>
         <p className="text-ink-muted mt-4 max-w-2xl text-lg">

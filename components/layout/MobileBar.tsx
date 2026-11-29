@@ -21,7 +21,7 @@ export async function MobileBar() {
           WhatsApp
         </a>
       )}
-      <a href={LEAD_ANCHOR} className={`${item} bg-brand text-white`}>
+      <a href={LEAD_ANCHOR} className={`${item} bg-dark text-white`}>
         <Calculator className="size-5" aria-hidden />
         Смета
       </a>

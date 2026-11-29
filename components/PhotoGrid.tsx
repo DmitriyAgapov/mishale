@@ -25,7 +25,7 @@ export function PhotoGrid({
         <div className={className}>
           <Grid photos={photos.slice(0, visible)} cols={cols} />
           <details className="group mt-3">
-            <summary className="rounded-control border-line hover:border-brand hover:text-brand mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 border px-5 font-semibold group-open:mb-3 [&::-webkit-details-marker]:hidden">
+            <summary className="border-ink/20 hover:border-ink rounded-full mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 border px-5 font-medium group-open:mb-3 [&::-webkit-details-marker]:hidden">
               <span className="group-open:hidden">Показать ещё {more} фото</span>
               <span className="hidden group-open:inline">Свернуть</span>
             </summary>

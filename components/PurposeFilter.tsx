@@ -29,8 +29,8 @@ export function PurposeFilter({
   );
   const chip = (active: boolean) =>
     cn(
-      "rounded-control border-line min-h-11 border px-4 font-semibold",
-      active ? "bg-brand border-brand text-white" : "bg-surface hover:border-brand",
+      "min-h-10 rounded-full border px-4 text-[0.9375rem] font-medium",
+      active ? "bg-dark border-dark text-white" : "border-ink/20 hover:border-ink bg-transparent",
     );
   return (
     <div data-filter={value} data-area={area}>

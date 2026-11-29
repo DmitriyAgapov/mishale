@@ -27,7 +27,7 @@ export function TrustNumbers({ settings }: { settings: Settings }) {
         {settings.trust.map((t) => (
           <div key={t.label}>
             <dt className="sr-only">{t.label}</dt>
-            <dd className="text-brand text-2xl font-extrabold md:text-4xl">{t.value}</dd>
+            <dd className="text-brand text-2xl font-semibold md:text-4xl">{t.value}</dd>
             <dd className="text-ink-muted mt-1">{t.label}</dd>
           </div>
         ))}
@@ -51,7 +51,7 @@ export function WorkshopVsSite({
       <div className="grid gap-4 md:hidden">
         {rows.map((r) => (
           <div key={r.topic} className="rounded-card bg-surface shadow-card p-5">
-            <h3 className="text-h3 font-extrabold">{r.topic}</h3>
+            <h3 className="text-h3 font-semibold">{r.topic}</h3>
             <p className="mt-3 flex gap-2">
               <Check className="text-accent mt-0.5 size-5 shrink-0" aria-label="Цех" />
               {r.workshop}
@@ -67,10 +67,10 @@ export function WorkshopVsSite({
         <thead>
           <tr className="border-line border-b">
             <th scope="col" className="p-4" />
-            <th scope="col" className="text-brand p-4 text-lg font-extrabold">
+            <th scope="col" className="text-brand p-4 text-lg font-semibold">
               Дом из цеха МИШАЛЕ
             </th>
-            <th scope="col" className="text-ink-muted p-4 text-lg font-extrabold">
+            <th scope="col" className="text-ink-muted p-4 text-lg font-semibold">
               Стройка на участке
             </th>
           </tr>
@@ -105,12 +105,12 @@ export function LeadSection({
     <Section id="zayavka" tone="brand">
       <div className="grid gap-8 md:grid-cols-2 md:items-start">
         <div>
-          <h2 className="text-h2 font-extrabold md:text-4xl">{title}</h2>
+          <h2 className="text-h2 font-medium tracking-tight md:text-4xl">{title}</h2>
           <p className="text-ink-muted mt-3 text-lg">{text}</p>
           <a
             href={settings.phone.href}
             data-goal="click_phone"
-            className="hover:text-brand mt-6 inline-block text-2xl font-extrabold"
+            className="hover:text-brand mt-6 inline-block text-2xl font-semibold"
           >
             {settings.phone.display}
           </a>
@@ -204,7 +204,7 @@ export function Offer({ settings }: { settings: Settings }) {
               <Snowflake className="size-4" aria-hidden />
               Предложение сезона
             </p>
-            <h2 className="text-h2 mt-4 font-extrabold md:text-4xl">{o.title}</h2>
+            <h2 className="text-h2 mt-4 font-medium tracking-tight md:text-4xl">{o.title}</h2>
             <p className="mt-4 text-lg text-white/85">{o.text}</p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
               <a
@@ -303,7 +303,7 @@ export function Cases({
                 )}
               </div>
               <div className={cn("p-5", items.length === 1 && "md:p-8")}>
-                <h3 className="text-h3 font-extrabold">{c.title}</h3>
+                <h3 className="text-h3 font-semibold">{c.title}</h3>
                 <p className="text-ink-muted mt-1 flex items-center gap-1 text-sm">
                   <MapPin className="size-4" aria-hidden />
                   {c.city}, {c.date}
@@ -363,7 +363,7 @@ export function Financing({ settings }: { settings: Settings }) {
         {settings.financing.map((f) => (
           <article key={f.title} className="rounded-card border-line border p-5">
             <Wallet className="text-brand size-8" aria-hidden />
-            <h3 className="text-h3 mt-3 font-extrabold">{f.title}</h3>
+            <h3 className="text-h3 mt-3 font-semibold">{f.title}</h3>
             <p className="text-ink-muted mt-2">{f.text}</p>
           </article>
         ))}

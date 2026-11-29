@@ -22,7 +22,7 @@ export default async function ProjectsPage() {
     <>
       <Breadcrumbs items={[{ href: "/proekty", label: "Проекты и цены" }]} />
       <Section className="pt-6 md:pt-8">
-        <h1 className="text-h1 font-extrabold md:text-5xl">Проекты модульных домов</h1>
+        <h1 className="text-h1 font-medium tracking-tight md:text-5xl">Проекты модульных домов</h1>
         <p className="text-ink-muted mt-3 mb-8 max-w-2xl text-lg">
           Дома от 15 до 120 м², у средних и больших — вариант с баней внутри. Все дома собираются в нашем цеху
           в Миассе и приезжают на участок готовыми.
@@ -35,7 +35,7 @@ export default async function ProjectsPage() {
         <details className="group">
           <summary className="flex cursor-pointer list-none flex-col gap-4 md:flex-row md:items-center md:justify-between [&::-webkit-details-marker]:hidden">
             <span>
-              <span className="text-h2 block font-extrabold md:text-3xl">
+              <span className="text-h2 block font-medium tracking-tight md:text-3xl">
                 Не знаете, какой проект выбрать?
               </span>
               <span className="text-ink-muted mt-2 block text-lg">

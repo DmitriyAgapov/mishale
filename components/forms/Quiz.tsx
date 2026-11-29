@@ -70,7 +70,7 @@ export function Quiz({ phone }: { phone: { display: string; href: string } }) {
 
       {!done ? (
         <fieldset className="mt-6" key={step}>
-          <legend className="text-h3 font-extrabold">{current.q}</legend>
+          <legend className="text-h3 font-semibold">{current.q}</legend>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {current.a.map((a) => (
               <button
@@ -89,7 +89,7 @@ export function Quiz({ phone }: { phone: { display: string; href: string } }) {
         </fieldset>
       ) : (
         <div className="mt-6">
-          <p className="text-h3 font-extrabold">Куда прислать расчёт?</p>
+          <p className="text-h3 font-semibold">Куда прислать расчёт?</p>
           <p className="text-ink-muted mt-1">
             Подберём проекты под ваши ответы и посчитаем стоимость под ключ.
           </p>

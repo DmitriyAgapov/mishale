@@ -68,7 +68,7 @@ export default async function Home() {
       <section className="pt-6 pb-10 md:pt-12 md:pb-16">
         <div className="mx-auto grid w-full max-w-(--container-site) gap-8 px-4 md:grid-cols-[1fr_1.1fr] md:items-center md:px-6">
           <div>
-            <h1 className="text-h1 font-extrabold md:text-5xl lg:text-6xl">
+            <h1 className="text-h1 font-medium tracking-tight md:text-5xl lg:text-6xl">
               Модульные дома под ключ от производителя в Миассе
             </h1>
             <p className="text-ink-muted mt-4 text-lg md:text-xl">
@@ -176,7 +176,7 @@ export default async function Home() {
             return (
               <li key={g.title} className="rounded-card border-line border p-5">
                 <Icon className="text-brand size-8" aria-hidden />
-                <h3 className="mt-3 font-extrabold">{g.title}</h3>
+                <h3 className="mt-3 font-semibold">{g.title}</h3>
                 <p className="text-ink-muted mt-1 text-sm">{g.items[0]}</p>
               </li>
             );

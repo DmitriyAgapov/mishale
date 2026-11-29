@@ -18,14 +18,14 @@ export default async function NotFound() {
       <Header />
       <main id="main" className="flex-1">
         <div className="mx-auto flex w-full max-w-(--container-site) flex-col items-start gap-4 px-4 py-16 md:px-6 md:py-20">
-          <p className="text-brand text-lg font-extrabold">Ошибка 404</p>
-          <h1 className="text-h1 font-extrabold md:text-5xl">Такой страницы нет</h1>
+          <p className="text-brand text-lg font-semibold">Ошибка 404</p>
+          <h1 className="text-h1 font-medium tracking-tight md:text-5xl">Такой страницы нет</h1>
           <p className="text-ink-muted max-w-xl text-lg">
             Возможно, адрес изменился после обновления сайта. Выберите проект или позвоните — подскажем.
           </p>
           <div className="mt-4 grid w-full gap-8 md:grid-cols-[2fr_1fr]">
             <nav aria-label="Проекты">
-              <h2 className="text-h3 font-extrabold">Проекты</h2>
+              <h2 className="text-h3 font-semibold">Проекты</h2>
               <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                 {projects.map((p) => (
                   <li key={p.slug}>
@@ -41,11 +41,11 @@ export default async function NotFound() {
               </ul>
             </nav>
             <div>
-              <h2 className="text-h3 font-extrabold">Связаться</h2>
+              <h2 className="text-h3 font-semibold">Связаться</h2>
               <a
                 href={settings.phone.href}
                 data-goal="click_phone"
-                className="hover:text-brand mt-4 block text-2xl font-extrabold"
+                className="hover:text-brand mt-4 block text-2xl font-semibold"
               >
                 {settings.phone.display}
               </a>

@@ -14,7 +14,7 @@ function NoteText({ note, title }: { note: DemoNote; title?: string }) {
     <div className="flex gap-3">
       <TriangleAlert className="mt-0.5 size-5 shrink-0" aria-hidden />
       <div>
-        <p className="font-extrabold">
+        <p className="font-semibold">
           {title ? `${title}: ` : "Пример — "}нет данных от компании
           {note.ask && <span className="font-normal"> (вопросы к компании, {note.ask})</span>}
         </p>
@@ -76,7 +76,7 @@ export function DemoSlotBlock({ slot }: { slot?: DemoSlot }) {
         className="border-demo bg-demo-soft text-demo-ink rounded-card border-2 border-dashed p-6 md:p-8"
       >
         <p className="text-sm font-bold tracking-wide uppercase">Здесь будет блок</p>
-        <h2 className="text-h3 mt-1 font-extrabold md:text-2xl">{slot.title}</h2>
+        <h2 className="text-h3 mt-1 font-semibold md:text-2xl">{slot.title}</h2>
         <div className="mt-4">
           <NoteText note={slot} title="Блок скрыт" />
         </div>

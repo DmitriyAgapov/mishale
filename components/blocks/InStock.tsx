@@ -38,14 +38,14 @@ export function StockCard({ item, settings }: { item: StockItem; settings: Setti
         </span>
       </Link>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-h3 font-extrabold">
+        <h3 className="text-h3 font-semibold">
           <Link href={href} className="hover:text-brand">
             {item.title}
           </Link>
         </h3>
         <p className="text-ink-muted mt-1">{item.size}</p>
         {item.purpose && <p className="text-ink-muted text-sm">{item.purpose}</p>}
-        <p className="mt-3 text-2xl font-extrabold">
+        <p className="mt-3 text-2xl font-semibold">
           {item.price ? formatPrice(item.price) : "Цена — по запросу"}
         </p>
         <ul className="mt-4 flex flex-col gap-2">
