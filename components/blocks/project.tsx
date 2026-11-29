@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Minus } from "lucide-react";
 import { DemoBadge } from "@/components/demo/Demo";
 import { Section } from "@/components/ui/Section";
 import { button } from "@/components/ui/button";
+import { ButtonArrow } from "@/components/ui/ButtonArrow";
 import { LEAD_ANCHOR } from "@/components/layout/nav";
 import { Lightbox, PhotoTrigger } from "@/components/Lightbox";
 import { PhotoGrid } from "@/components/PhotoGrid";
@@ -14,17 +15,22 @@ import { cn } from "@/lib/cn";
 
 // Блоки страницы проекта (ТЗ §7.4). Блок без данных не выводится.
 
+// Сколько фото, кроме главного, показываем миниатюрами на первом экране; остальные — в блоке «Фото»
+const HERO_THUMBS = 4;
+
 export function ProjectHero({ project, settings }: { project: Project; settings: Settings }) {
   const photo = project.photos[0];
+  const thumbs = project.photos.slice(1, 1 + HERO_THUMBS);
   const price = projectPriceFrom(project);
   const facts: Array<[string, string]> = [];
   facts.push(["Площадь", formatArea(project.params.area)]);
   facts.push(["Модули", pluralModules(project.params.modules)]);
   if (project.params.moduleSize) facts.push(["Размер модуля", project.params.moduleSize]);
   facts.push(["Производство", `${project.params.productionWeeks ?? settings.productionWeeks} недели`]);
+  const tiers = project.packages.filter((p) => p.price);
   return (
-    <section className="pt-4 pb-10 md:pb-14">
-      <div className="mx-auto grid w-full max-w-(--container-site) gap-6 px-4 md:grid-cols-[1.4fr_1fr] md:items-center md:gap-10 md:px-6">
+    <section className="pt-4 pb-10 md:pb-16">
+      <div className="mx-auto grid w-full max-w-(--container-site) gap-6 px-4 md:grid-cols-[1.35fr_1fr] md:gap-10 md:px-6 lg:gap-14">
         {/* Рамка 4:3: вертикальное фото не вытягивает первый экран. По клику — все фото проекта крупно */}
         <Lightbox photos={project.photos}>
           <figure className="rounded-card bg-brand-soft relative aspect-[4/3] overflow-hidden">
@@ -47,32 +53,69 @@ export function ProjectHero({ project, settings }: { project: Project; settings:
               </figcaption>
             )}
           </figure>
+          {/* Миниатюры под главным фото — как в карточках образца */}
+          {thumbs.length > 0 && (
+            <div className="mt-3 grid grid-cols-4 gap-2 md:gap-3">
+              {thumbs.map((t, i) => (
+                <div key={t.src} className="relative aspect-[4/3] overflow-hidden rounded-[0.875rem]">
+                  <PhotoTrigger index={i + 1} alt={t.alt} />
+                  <Image
+                    src={t.src}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 14vw, 25vw"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </Lightbox>
-        <div>
+        <div className="flex flex-col">
           {project.stock.available && (
-            <p className="bg-accent mb-3 inline-block rounded-full px-3 py-1 text-sm font-semibold text-white">
+            <p className="bg-accent mb-3 self-start rounded-full px-3 py-1 text-sm font-semibold text-white">
               В наличии
               {project.stock.deliveryWeeks ? `, поставка за ${project.stock.deliveryWeeks} нед.` : ""}
             </p>
           )}
-          <h1 className="text-h1 font-medium tracking-tight md:text-5xl">{keepUnits(project.title)}</h1>
-          {project.summary && <p className="text-ink-muted mt-3 text-lg">{project.summary}</p>}
-          <dl className="mt-6 grid grid-cols-2 gap-3">
+          <h1 className="text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1] font-medium tracking-[-0.03em]">
+            {keepUnits(project.title)}
+          </h1>
+          {project.summary && <p className="text-ink-muted mt-4">{project.summary}</p>}
+          <dl className="mt-6 grid grid-cols-2">
             {facts.map(([k, v]) => (
-              <div key={k} className="rounded-control bg-surface p-3">
+              <div key={k} className="border-ink/15 border-t py-3 pr-3">
                 <dt className="text-ink-muted text-sm">{k}</dt>
-                <dd className="font-semibold">{v}</dd>
+                <dd className="font-medium">{v}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-6 text-2xl font-semibold">
-            {price ? `от ${formatPrice(price)}` : "Цена — по запросу"}
-            <DemoBadge note={project.demo.packages ?? project.demo.priceFrom} />
-          </p>
+
+          {/* Цены комплектаций рядом с названием; без комплектаций — цена «от» */}
+          {tiers.length > 0 ? (
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+              {tiers.map((t) => (
+                <li key={t.name} className="rounded-control bg-brand-soft px-4 py-3">
+                  <a href="#komplektacii" className="block">
+                    <span className="text-ink-muted text-sm">{t.name}</span>
+                    <span className="block text-xl font-semibold">от {formatPrice(t.price!)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-6 text-2xl font-semibold">
+              {price ? `от ${formatPrice(price)}` : "Цена — по запросу"}
+            </p>
+          )}
+          <DemoBadge note={project.demo.packages ?? project.demo.priceFrom} />
           {!price && <p className="text-ink-muted">Рассчитаем стоимость под ваш участок и комплектацию.</p>}
-          <div className="mt-6 flex flex-col gap-3">
-            <a href={LEAD_ANCHOR} className={button({ size: "lg" })}>
-              Получить смету на этот проект
+          <p className="text-ink-muted mt-2 text-sm">С монтажом. Доставка и фундамент — отдельно.</p>
+
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <a href={LEAD_ANCHOR} className={button({ size: "lg", arrow: true })}>
+              Получить смету
+              <ButtonArrow className="size-9" />
             </a>
             {settings.whatsapp && (
               <a
@@ -95,11 +138,11 @@ export function ProjectHero({ project, settings }: { project: Project; settings:
 export function SuitableFor({ project }: { project: Project }) {
   if (!project.suitableFor.length) return null;
   return (
-    <Section title="Кому подходит" tone="surface">
-      <ul className="grid gap-4 md:grid-cols-3">
+    <Section eyebrow="Для кого" title="Кому подходит">
+      <ul className="grid gap-x-6 gap-y-8 md:grid-cols-3">
         {project.suitableFor.map((s) => (
-          <li key={s.title} className="rounded-card border-line border p-5">
-            <h3 className="text-h3 font-semibold">{s.title}</h3>
+          <li key={s.title} className="border-ink/15 border-t pt-5">
+            <h3 className="text-lg font-medium">{s.title}</h3>
             <p className="text-ink-muted mt-2">{s.text}</p>
           </li>
         ))}
@@ -108,103 +151,152 @@ export function SuitableFor({ project }: { project: Project }) {
   );
 }
 
+// Планировка как в образце GLASSHAVEN: слева площадь и список комнат, справа чертёж
 export function FloorPlans({ project }: { project: Project }) {
   if (!project.plans.length) return null;
   return (
-    <Section title="Планировка">
-      {/* Одна планировка — крупно, на всю ширину блока; несколько — в две колонки */}
-      <div className={project.plans.length > 1 ? "grid gap-6 md:grid-cols-2" : "max-w-4xl"}>
-        {project.plans.map((p) => (
-          <figure key={p.src} className="rounded-card bg-surface shadow-card p-4">
-            <a href={p.src} target="_blank" rel="noopener" title="Открыть в полном размере">
-              <Image
-                src={p.src}
-                alt={p.alt}
-                width={p.width}
-                height={p.height}
-                sizes={
-                  project.plans.length > 1
-                    ? "(min-width: 1440px) 612px, (min-width: 768px) 50vw, 100vw"
-                    : "(min-width: 1024px) 864px, 100vw"
-                }
-                className="h-auto w-full"
-              />
-            </a>
-            {p.rooms.length > 0 && (
-              <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
-                {p.rooms.map((r, i) => (
-                  <li key={i} className="border-line flex justify-between border-b py-1">
-                    <span>{r.name}</span>
-                    <span className="font-semibold">{formatArea(r.area)}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </figure>
-        ))}
+    <Section eyebrow="Внутри дома" title="Планировка">
+      <div className="flex flex-col gap-10">
+        {project.plans.map((p) => {
+          const rooms = p.rooms;
+          const total = rooms.reduce((sum, r) => sum + r.area, 0);
+          return (
+            <div
+              key={p.src}
+              className={cn(
+                "grid gap-6 lg:gap-10",
+                rooms.length > 0 && "lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]",
+              )}
+            >
+              {rooms.length > 0 && (
+                <div>
+                  <p className="text-ink-muted text-sm">Площадь дома</p>
+                  <p className="text-3xl font-medium tracking-tight">{formatArea(project.params.area)}</p>
+                  <ul className="mt-6">
+                    {rooms.map((r, i) => (
+                      <li key={i} className="border-ink/15 flex justify-between gap-4 border-t py-2.5">
+                        <span>{r.name}</span>
+                        <span className="font-medium whitespace-nowrap">{formatArea(r.area)}</span>
+                      </li>
+                    ))}
+                    <li className="border-ink/15 text-ink-muted flex justify-between gap-4 border-t pt-2.5 text-sm">
+                      <span>Сумма площадей на плане</span>
+                      <span className="whitespace-nowrap">{formatArea(Math.round(total * 100) / 100)}</span>
+                    </li>
+                  </ul>
+                </div>
+              )}
+              {/* На телефоне чертёж — над списком комнат */}
+              <figure className="rounded-card bg-surface order-first p-3 md:p-5 lg:order-none">
+                <a href={p.src} target="_blank" rel="noopener" title="Открыть в полном размере">
+                  <Image
+                    src={p.src}
+                    alt={p.alt}
+                    width={p.width}
+                    height={p.height}
+                    sizes="(min-width: 1440px) 800px, (min-width: 1024px) 60vw, 100vw"
+                    className="h-auto w-full"
+                  />
+                </a>
+              </figure>
+            </div>
+          );
+        })}
       </div>
     </Section>
   );
 }
 
 export function Gallery({ project }: { project: Project }) {
-  // Первое фото уже на первом экране
-  const rest = project.photos.slice(1);
+  // Главное фото и миниатюры уже на первом экране
+  const rest = project.photos.slice(1 + HERO_THUMBS);
   if (!rest.length) return null;
   return (
-    <Section title="Фото">
+    <Section title="Ещё фото">
       <PhotoGrid photos={rest} />
     </Section>
   );
 }
 
+// Комплектации рядом: последняя (самая полная) — тёмная карточка, «Своя» — строкой под ними
 export function Packages({ project }: { project: Project }) {
   if (!project.packages.length) return null;
-  const wide = project.packages.length % 3 === 0;
+  const n = project.packages.length;
   return (
-    <Section id="komplektacii" title="Комплектации и цены" tone="surface">
-      <div className="grid gap-4 md:grid-cols-3">
-        {project.packages.map((p) => (
-          <article key={p.name} className="rounded-card border-line flex flex-col border p-5">
-            <h3 className="text-h3 font-semibold">{p.name}</h3>
-            <p className="mt-2 text-2xl font-semibold">{p.price ? formatPrice(p.price) : "По запросу"}</p>
-            {p.priceDate && (
-              <p className="text-ink-muted text-sm">
-                Цена действует с {new Date(p.priceDate).toLocaleDateString("ru-RU")}
+    <Section
+      id="komplektacii"
+      eyebrow="Цены"
+      title="Комплектации и цены"
+      lead="Цена — с монтажом на участке. Доставка и фундамент считаются отдельно."
+    >
+      <div className={cn("grid gap-4", n === 2 && "md:grid-cols-2", n >= 3 && "md:grid-cols-3")}>
+        {project.packages.map((p, i) => {
+          const dark = n > 1 && i === n - 1;
+          return (
+            <article
+              key={p.name}
+              className={cn(
+                "rounded-card flex flex-col p-6 md:p-8",
+                dark ? "bg-dark text-white" : "bg-brand-soft",
+              )}
+            >
+              <h3 className="text-2xl font-medium tracking-tight">{p.name}</h3>
+              <p className="mt-3 text-3xl font-semibold tracking-tight">
+                {p.price ? formatPrice(p.price) : "По запросу"}
               </p>
-            )}
-            <ul className="mt-4 flex flex-col gap-2">
-              {p.items.map((i) => (
-                <li key={i} className="flex gap-2">
-                  <Check className="text-accent mt-0.5 size-5 shrink-0" aria-hidden />
-                  {i}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-auto pt-6">
-              <a href={LEAD_ANCHOR} className={button({ variant: "secondary", full: true })}>
-                Выбрать
-              </a>
-            </div>
-          </article>
-        ))}
-        {/* При трёх комплектациях «Своя» — строкой под ними, а не одна во втором ряду */}
-        <article
-          className={cn(
-            "rounded-card border-brand flex flex-col border border-dashed p-5",
-            wide && "md:col-span-3 md:flex-row md:items-center md:justify-between md:gap-6",
-          )}
-        >
-          <div>
-            <h3 className="text-h3 font-semibold">Своя комплектация</h3>
-            <p className="text-ink-muted mt-2">Соберём состав под ваши задачи и бюджет.</p>
-          </div>
-          <div className={cn("mt-auto pt-6", wide && "md:mt-0 md:w-72 md:shrink-0 md:pt-0")}>
-            <a href={LEAD_ANCHOR} className={button({ variant: "primary", full: true })}>
-              Обсудить с менеджером
-            </a>
-          </div>
-        </article>
+              {p.priceDate && (
+                <p className={cn("text-sm", dark ? "text-on-dark-muted" : "text-ink-muted")}>
+                  Цена действует с {new Date(p.priceDate).toLocaleDateString("ru-RU")}
+                </p>
+              )}
+              <ul className="mt-6 flex flex-col">
+                {p.items.map((it) => {
+                  // «Отдельно оплачиваются: …» — не входит в цену: прочерк вместо галочки
+                  const extra = /^Отдельно оплачива/.test(it);
+                  const Icon = extra ? Minus : Check;
+                  return (
+                    <li
+                      key={it}
+                      className={cn(
+                        "flex gap-3 border-t py-2.5",
+                        dark ? "border-white/15" : "border-ink/15",
+                        extra && (dark ? "text-on-dark-muted" : "text-ink-muted"),
+                      )}
+                    >
+                      <Icon
+                        className={cn(
+                          "mt-0.5 size-5 shrink-0",
+                          dark || extra ? (dark ? "text-on-dark-muted" : "text-ink-muted") : "text-accent",
+                        )}
+                        aria-hidden
+                      />
+                      {it}
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="mt-auto pt-6">
+                <a
+                  href={LEAD_ANCHOR}
+                  className={button({ variant: dark ? "light" : "primary", full: true, arrow: true })}
+                >
+                  Выбрать «{p.name}»
+                  <ButtonArrow tone={dark ? "dark" : "light"} />
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <div className="border-ink/20 rounded-card mt-4 flex flex-col gap-4 border p-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h3 className="text-lg font-medium">Своя комплектация</h3>
+          <p className="text-ink-muted mt-1">Соберём состав под ваши задачи и бюджет.</p>
+        </div>
+        <a href={LEAD_ANCHOR} className={button({ variant: "secondary", arrow: true }) + " shrink-0"}>
+          Обсудить с менеджером
+          <ButtonArrow tone="dark" />
+        </a>
       </div>
     </Section>
   );
@@ -213,12 +305,12 @@ export function Packages({ project }: { project: Project }) {
 export function Options({ project }: { project: Project }) {
   if (!project.options.length) return null;
   return (
-    <Section title="Опции">
-      <ul className="grid gap-2 md:grid-cols-2">
+    <Section eyebrow="Можно добавить" title="Опции">
+      <ul className="grid gap-x-10 md:grid-cols-2">
         {project.options.map((o) => (
-          <li key={o.name} className="rounded-control bg-surface flex justify-between gap-4 p-4">
+          <li key={o.name} className="border-ink/15 flex justify-between gap-4 border-t py-3">
             <span>{o.name}</span>
-            <span className="font-semibold whitespace-nowrap">
+            <span className="font-medium whitespace-nowrap">
               {o.price ? formatPrice(o.price) : "по запросу"}
             </span>
           </li>
@@ -231,7 +323,7 @@ export function Options({ project }: { project: Project }) {
 export function IncludedExtra({ project }: { project: Project }) {
   if (!project.included.length && !project.extra.length) return null;
   return (
-    <Section title="Что входит в цену" tone="surface">
+    <Section title="Что входит в цену" tone="panel">
       <div className="grid gap-6 md:grid-cols-2">
         <ul className="flex flex-col gap-2">
           {project.included.map((i) => (
@@ -292,7 +384,7 @@ export function CalcExample({ project }: { project: Project }) {
 export function Specs({ project, settings }: { project: Project; settings: Settings }) {
   if (project.specs.length) {
     return (
-      <Section title="Технические характеристики">
+      <Section eyebrow="Технология" title="Технические характеристики">
         <dl className="grid max-w-3xl gap-x-6 md:grid-cols-[auto_1fr]">
           {project.specs.map((s) => (
             <div key={s.name} className="contents">
@@ -310,11 +402,15 @@ export function Specs({ project, settings }: { project: Project; settings: Setti
 
 export function Construction({ settings }: { settings: Settings }) {
   return (
-    <Section title="Из чего строим" lead="Базовая комплектация, одинаковая для всех проектов.">
+    <Section
+      eyebrow="Технология"
+      title="Из чего строим"
+      lead="Конструкция дома; где «Стандарт» и «Комфорт» отличаются — указано в пунктах."
+    >
       <div className="grid gap-4 md:grid-cols-3">
         {settings.construction.map((g) => (
-          <div key={g.title} className="rounded-card bg-surface shadow-card p-5">
-            <h3 className="text-h3 font-semibold">{g.title}</h3>
+          <div key={g.title} className="rounded-card bg-brand-soft p-5 md:p-6">
+            <h3 className="text-lg font-medium">{g.title}</h3>
             <ul className="text-ink-muted mt-3 flex flex-col gap-2">
               {g.items.map((i) => (
                 <li key={i} className="flex gap-2">
@@ -337,7 +433,9 @@ export function Steps({ settings }: { settings: Settings }) {
       <ol className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {settings.steps.map((s, i) => (
           <li key={s.title} className="border-ink/15 border-t pt-5">
-            <span className="text-brand text-3xl font-medium tracking-tight">{String(i + 1).padStart(2, "0")}</span>
+            <span className="text-brand text-3xl font-medium tracking-tight">
+              {String(i + 1).padStart(2, "0")}
+            </span>
             <h3 className="mt-3 text-lg font-medium">{s.title}</h3>
             <p className="text-ink-muted mt-1">{s.text}</p>
           </li>

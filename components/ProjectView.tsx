@@ -151,7 +151,7 @@ export function ProjectView({ base, project, withBanya, settings, all }: Props) 
       </DemoFrame>
 
       {similar.length > 0 && (
-        <Section title="Похожие проекты">
+        <Section eyebrow="Каталог" title="Похожие проекты">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {similar.map((p) => (
               <ProjectCard key={p.slug} project={p} />
@@ -161,10 +161,10 @@ export function ProjectView({ base, project, withBanya, settings, all }: Props) 
         </Section>
       )}
 
-      <Section id="zayavka" tone="brand">
+      <Section id="zayavka" tone="panel">
         <div className="grid gap-8 md:grid-cols-2 md:items-start">
           <div>
-            <h2 className="text-h2 font-medium tracking-tight md:text-4xl">
+            <h2 className="text-h2 font-medium tracking-tight md:text-[2.5rem] md:leading-[1.1]">
               Получите смету на {project.title.toLowerCase()}
             </h2>
             <p className="text-ink-muted mt-3 text-lg">
