@@ -117,15 +117,15 @@ export function ProjectHero({ project, settings }: { project: Project; settings:
               Получить смету
               <ButtonArrow className="size-9" />
             </a>
-            {settings.whatsapp && (
+            {settings.max && (
               <a
-                href={`${settings.whatsapp}?text=${encodeURIComponent(`Здравствуйте! Интересует ${project.title}`)}`}
+                href={settings.max}
                 target="_blank"
                 rel="noopener"
-                data-goal="click_whatsapp"
-                className={button({ variant: "whatsapp", size: "lg" })}
+                data-goal="click_max"
+                className={button({ variant: "max", size: "lg" })}
               >
-                Написать в WhatsApp
+                Написать в MAX
               </a>
             )}
           </div>

@@ -187,7 +187,7 @@ export function LeadForm({
           {(
             [
               ["phone", "Звонок"],
-              ["whatsapp", "WhatsApp"],
+              ["max", "MAX"],
               ["telegram", "Telegram"],
             ] as const
           ).map(([value, label]) => (

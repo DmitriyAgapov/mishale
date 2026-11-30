@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Frame,
   House,
+  MessageCircle,
   PaintRoller,
   ShieldCheck,
   ThermometerSnowflake,
@@ -15,7 +16,7 @@ import {
   Warehouse,
 } from "lucide-react";
 import type { HomeAndConstructionBusiness } from "schema-dts";
-import { Business, Cases, LeadSection, Offer, Video } from "@/components/blocks/common";
+import { Business, Cases, LeadSection, Offer, Video, WorkshopCards } from "@/components/blocks/common";
 import { DemoFrame, DemoSlotBlock } from "@/components/demo/Demo";
 import { InStock } from "@/components/blocks/InStock";
 import { Steps } from "@/components/blocks/project";
@@ -25,7 +26,6 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { Eyebrow, Section } from "@/components/ui/Section";
 import { button } from "@/components/ui/button";
 import { ButtonArrow } from "@/components/ui/ButtonArrow";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { getCatalogProjects, getDemoSlots, getSettings, siteMinPrice } from "@/lib/content";
 import { formatPrice } from "@/lib/format";
 import { site } from "@/lib/site";
@@ -33,7 +33,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "Модульные дома под ключ от производителя в Миассе | МИШАЛЕ" },
   description:
-    "Модульные каркасные дома от 15 до 120 м² и бани из собственного цеха в Миассе. Производство от 2 недель, гарантия 5 лет, бесплатный монтаж по Челябинской области.",
+    "Модульные каркасные дома от 15 до 120 м² и бани из собственного цеха в Миассе. Производство от 2 недель, гарантия 5 лет, бесплатный монтаж по Миассу.",
   alternates: { canonical: "/" },
 };
 
@@ -79,25 +79,6 @@ export default async function Home() {
   const readyPhoto = projects.find((p) => p.slug === "dom-45")?.photos[0] ?? projects[0]?.photos[0];
   // Настоящее фото дома из настроек — в блок «О компании»; на первом экране — визуализация без фона
   const realPhoto = settings.heroPhoto;
-  // Три карточки «Строим под крышей»: фото цеха и коротко, чем цех лучше стройки на участке
-  const ph = settings.productionPhotos;
-  const workshop = [
-    {
-      photo: ph[1],
-      title: "Крытый цех 3 000 м²",
-      text: "Сборка не зависит от дождя и снега, материалы хранятся под крышей и не мокнут.",
-    },
-    {
-      photo: ph[3],
-      title: "Одна технология на каждом модуле",
-      text: "Каркас из сухой сосны, утепление Knauf, ветрозащита — одинаково на каждом модуле, с проверкой до отгрузки.",
-    },
-    {
-      photo: ph[2],
-      title: "Модули приезжают готовыми",
-      text: "С отделкой, окнами и инженерией. Пока идёт сборка, на участке готовят фундамент.",
-    },
-  ].filter((w) => w.photo);
 
   return (
     <>
@@ -149,16 +130,16 @@ export default async function Home() {
                 Рассчитать свой дом
                 <ButtonArrow tone="dark" className="size-9" />
               </a>
-              {settings.whatsapp && (
+              {settings.max && (
                 <a
-                  href={settings.whatsapp}
+                  href={settings.max}
                   target="_blank"
                   rel="noopener"
-                  data-goal="click_whatsapp"
+                  data-goal="click_max"
                   className="inline-flex items-center gap-2 font-medium underline underline-offset-4 hover:text-white/80"
                 >
-                  <WhatsAppIcon className="text-whatsapp size-5" />
-                  Написать в WhatsApp
+                  <MessageCircle className="text-max size-5" aria-hidden />
+                  Написать в MAX
                 </a>
               )}
             </div>
@@ -232,7 +213,7 @@ export default async function Home() {
               сразу с отделкой, окнами и инженерией — погода не влияет ни на сроки, ни на качество.
             </p>
             <p className="text-ink-muted mt-3">
-              На участок дом приезжает готовыми модулями. Монтаж по Челябинской области — бесплатно.
+              На участок дом приезжает готовыми модулями. Монтаж по Миассу — бесплатно, доставка — по расчёту.
             </p>
             <Link href="/proizvodstvo" className={`${button({ arrow: true })} mt-7`}>
               Подробнее о производстве
@@ -349,40 +330,7 @@ export default async function Home() {
         </ul>
       </Section>
 
-      {/* Производство: заголовок сверху, три карточки с фото цеха — как блоки преимуществ в образце */}
-      {workshop.length > 0 && (
-        <Section
-          eyebrow="Производство"
-          title="Строим под крышей, а не на участке"
-          lead="Модули собираются в крытом цехе по одной технологии и проверяются до отгрузки."
-          action={
-            <Link href="/proizvodstvo" className={button({ variant: "secondary", size: "sm", arrow: true })}>
-              Как устроено производство
-              <ButtonArrow tone="dark" className="size-7" />
-            </Link>
-          }
-        >
-          <ul className="grid gap-4 md:grid-cols-3">
-            {workshop.map(({ photo, title, text }) => (
-              <li key={title} className="rounded-card bg-brand-soft flex flex-col overflow-hidden">
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(min-width: 1440px) 450px, (min-width: 768px) 33vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-5 md:p-6">
-                  <h3 className="text-lg font-medium">{title}</h3>
-                  <p className="text-ink-muted mt-2">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
+      <WorkshopCards settings={settings} />
 
       <Video settings={settings} />
       <DemoFrame note={settings.demo.cases}>

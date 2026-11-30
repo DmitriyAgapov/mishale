@@ -12,7 +12,7 @@ export const button = cva(
         // На тёмном фоне
         light: "bg-white text-ink hover:bg-brand-soft",
         outlineLight: "border border-white/40 text-white hover:border-white",
-        whatsapp: "bg-whatsapp text-white hover:brightness-110",
+        max: "bg-max text-white hover:brightness-110",
         ghost: "px-0 text-ink underline-offset-4 hover:underline",
       },
       size: {

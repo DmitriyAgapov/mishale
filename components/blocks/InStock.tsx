@@ -8,7 +8,7 @@ import { stockHref, type StockItem } from "@/lib/content";
 import type { Settings } from "@/lib/content/schemas";
 import { formatPrice } from "@/lib/format";
 
-// Карточка готового дома: фото и название ведут на его страницу, бронь — в окне
+// Карточка готового дома: фото и название ведут на его страницу, запись на осмотр — в окне
 // Состав («Что входит») — только на странице дома, в карточке его нет (решение пользователя от 30.11.2026)
 export function StockCard({ item, settings }: { item: StockItem; settings: Settings }) {
   const photo = item.photos[0];
@@ -54,8 +54,8 @@ export function StockCard({ item, settings }: { item: StockItem; settings: Setti
             title={item.title}
             project={`В наличии: ${item.title}`}
             phone={settings.phone}
-            trigger="Забронировать"
-            submitLabel="Забронировать"
+            trigger="Записаться на осмотр"
+            submitLabel="Записаться на осмотр"
             className={button({ variant: "primary", full: true })}
           />
           <Link href={href} className={button({ variant: "secondary", full: true })}>

@@ -121,7 +121,7 @@ export type Project = z.output<typeof projectSchema>;
 export const settingsSchema = z.object({
   phone: z.object({ display: z.string(), href: z.string().startsWith("tel:") }),
   email: z.string().email().nullable().default(null),
-  whatsapp: z.string().url().nullable().default(null),
+  max: z.string().url().nullable().default(null),
   telegram: z.string().url().nullable().default(null),
   vk: z.string().url().nullable().default(null),
   avito: z.string().url().nullable().default(null),
@@ -209,9 +209,30 @@ export const settingsSchema = z.object({
         title: z.string(),
         size: z.string(),
         purpose: z.string().nullable().default(null),
+        // Где стоит дом, например «у гипермаркета «Лента» на Машгородке». Пусто — дом в цеху
+        location: z.string().nullable().default(null),
+        // Входит в стоимость
         items: z.array(z.string()).default([]),
+        // Оплачивается дополнительно
+        extra: z.array(z.string()).default([]),
         price,
         photos: z.array(image).default([]),
+        plans: z.array(planImage).default([]),
+        video: z
+          .object({ file: z.string(), poster: z.string().nullable().default(null) })
+          .nullable()
+          .default(null),
+        specs: z.array(z.object({ name: z.string(), value: z.string() })).default([]),
+        // Сравнение с другим домом в наличии: адрес его страницы и строки различий
+        compare: z
+          .object({
+            slug: z.string(),
+            rows: z.array(z.object({ name: z.string(), here: z.string(), there: z.string() })).min(1),
+          })
+          .nullable()
+          .default(null),
+        // Вопросы только про этот дом; общие — в generalFaq
+        faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
       }),
     )
     .default([]),
@@ -226,7 +247,7 @@ export const settingsSchema = z.object({
     .object({ text: z.string(), items: z.array(z.string()).default([]) })
     .nullable()
     .default(null),
-  // Ипотека и рассрочка — страницы проектов
+  // Кредит и рассрочка — страницы проектов и домов в наличии
   financing: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
   demo: demoNotesSchema,
 });

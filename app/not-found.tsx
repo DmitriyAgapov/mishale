@@ -51,15 +51,15 @@ export default async function NotFound() {
               </a>
               {settings.workHours && <p className="text-ink-muted mt-1">{settings.workHours}</p>}
               <div className="mt-4 flex flex-col gap-3">
-                {settings.whatsapp && (
+                {settings.max && (
                   <a
-                    href={settings.whatsapp}
+                    href={settings.max}
                     target="_blank"
                     rel="noopener"
-                    data-goal="click_whatsapp"
-                    className={button({ variant: "whatsapp" })}
+                    data-goal="click_max"
+                    className={button({ variant: "max" })}
                   >
-                    Написать в WhatsApp
+                    Написать в MAX
                   </a>
                 )}
                 <Link href="/" className={button({ variant: "secondary" })}>

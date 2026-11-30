@@ -210,7 +210,7 @@ export default config({
           { label: "Телефон" },
         ),
         email: text("E-mail"),
-        whatsapp: text("WhatsApp", "https://wa.me/79822888828"),
+        max: text("MAX", "Ссылка на чат компании в MAX"),
         telegram: text("Telegram", "https://t.me/…"),
         vk: text("ВКонтакте"),
         avito: text("Авито"),
@@ -336,12 +336,34 @@ export default config({
             title: text("Название", "Например: Дом 42 м² с кухней и сантехникой"),
             size: text("Площадь или размеры", "Например: 30 м² + терраса 12 м²"),
             purpose: text("Для чего подходит", "Необязательно"),
-            items: fields.array(text("Пункт"), { label: "Что входит", itemLabel: (p) => p.value }),
+            location: text("Где стоит", "Например: у гипермаркета «Лента» на Машгородке. Пусто — в цеху"),
+            items: fields.array(text("Пункт"), { label: "Входит в стоимость", itemLabel: (p) => p.value }),
+            extra: fields.array(text("Пункт"), { label: "Оплачивается дополнительно", itemLabel: (p) => p.value }),
             price: fields.integer({ label: "Цена, ₽", description: "Пусто — «Цена по запросу»" }),
             photos: fields.array(projectImage("Фото", "stock"), {
               label: "Фото",
               itemLabel: (p) => p.fields.alt.value,
             }),
+            plans,
+            video: fields.conditional(fields.checkbox({ label: "Показывать видеообзор" }), {
+              true: fields.object({
+                file: text("Файл видео (MP4)", "Например: /video/dom-42.mp4 — файл кладёт исполнитель"),
+                poster: text("Обложка", "Например: /video/dom-42-poster.jpg"),
+              }),
+              false: fields.empty(),
+            }),
+            specs,
+            compare: fields.conditional(fields.checkbox({ label: "Сравнить с другим домом в наличии" }), {
+              true: fields.object({
+                slug: text("Адрес страницы другого дома", "Например: dom-42-bazovyj"),
+                rows: fields.array(
+                  fields.object({ name: text("Что сравниваем"), here: text("У этого дома"), there: text("У другого дома") }),
+                  { label: "Различия", itemLabel: (p) => p.fields.name.value },
+                ),
+              }),
+              false: fields.empty(),
+            }),
+            faq: faq("Вопросы про этот дом (общие — в «Общих вопросах»)"),
           }),
           { label: "Готовые дома в наличии", itemLabel: (p) => p.fields.title.value },
         ),
@@ -362,7 +384,7 @@ export default config({
           false: fields.empty(),
         }),
         financing: fields.array(fields.object({ title: text("Способ"), text: longText("Условия") }), {
-          label: "Ипотека и рассрочка",
+          label: "Кредит и рассрочка",
           itemLabel: (p) => p.fields.title.value,
         }),
       },

@@ -42,11 +42,11 @@ export async function Footer() {
                 {s.email}
               </a>
             )}
-            {(s.whatsapp || s.vk) && (
+            {(s.max || s.vk) && (
               <span className="flex flex-wrap gap-x-5 gap-y-2">
-                {s.whatsapp && (
-                  <a href={s.whatsapp} target="_blank" rel="noopener" className={`underline underline-offset-4 ${link}`}>
-                    WhatsApp
+                {s.max && (
+                  <a href={s.max} target="_blank" rel="noopener" className={`underline underline-offset-4 ${link}`}>
+                    MAX
                   </a>
                 )}
                 {s.vk && (

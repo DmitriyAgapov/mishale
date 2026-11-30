@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { reachGoal, type Goal } from "@/lib/metrika";
 import { captureUtm } from "@/lib/utm";
 
-// Запоминает UTM первого захода и отправляет цели по ссылкам с data-goal (телефон, WhatsApp)
+// Запоминает UTM первого захода и отправляет цели по ссылкам с data-goal (телефон, MAX)
 export function Tracking() {
   useEffect(() => {
     captureUtm();

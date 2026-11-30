@@ -3,7 +3,7 @@ import { site } from "./site";
 // Цели Яндекс Метрики. Счётчик подключается на этапе 4; до этого вызовы ничего не делают.
 export type Goal =
   | "click_phone"
-  | "click_whatsapp"
+  | "click_max"
   | "lead_submit"
   | "lead_submit_project"
   | "lead_submit_quiz"

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Building2, CalendarClock, Check, ShieldCheck, Snowflake, Wallet, X } from "lucide-react";
 import { LeadForm } from "@/components/forms/LeadForm";
@@ -117,7 +118,7 @@ export function FormPanel({
             <ul className="mt-6 hidden flex-col gap-2 lg:flex">
               {[
                 "Перезвоним в рабочее время",
-                "Ответим в WhatsApp или Telegram, если удобнее",
+                "Ответим в MAX или Telegram, если удобнее",
                 "Расчёт ни к чему не обязывает",
               ].map((t) => (
                 <li key={t} className="flex gap-2">
@@ -242,6 +243,63 @@ export function Video({ settings }: { settings: Settings }) {
         </div>
       </div>
     </section>
+  );
+}
+
+// «Строим под крышей, а не на участке» — главная и страницы домов в наличии:
+// три карточки с фото цеха и коротко, чем цех лучше стройки на участке
+export function WorkshopCards({ settings }: { settings: Settings }) {
+  const ph = settings.productionPhotos;
+  const workshop = [
+    {
+      photo: ph[1],
+      title: "Крытый цех 3 000 м²",
+      text: "Сборка не зависит от дождя и снега, материалы хранятся под крышей и не мокнут.",
+    },
+    {
+      photo: ph[3],
+      title: "Одна технология на каждом модуле",
+      text: "Каркас из сухой сосны, утепление Knauf, ветрозащита — одинаково на каждом модуле, с проверкой до отгрузки.",
+    },
+    {
+      photo: ph[2],
+      title: "Модули приезжают готовыми",
+      text: "С отделкой, окнами и инженерией. Пока идёт сборка, на участке готовят фундамент.",
+    },
+  ].filter((w) => w.photo);
+  if (!workshop.length) return null;
+  return (
+    <Section
+      eyebrow="Производство"
+      title="Строим под крышей, а не на участке"
+      lead="Модули собираются в крытом цехе по одной технологии и проверяются до отгрузки."
+      action={
+        <Link href="/proizvodstvo" className={button({ variant: "secondary", size: "sm", arrow: true })}>
+          Как устроено производство
+          <ButtonArrow tone="dark" className="size-7" />
+        </Link>
+      }
+    >
+      <ul className="grid gap-4 md:grid-cols-3">
+        {workshop.map(({ photo, title, text }) => (
+          <li key={title} className="rounded-card bg-brand-soft flex flex-col overflow-hidden">
+            <div className="relative aspect-[4/3]">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(min-width: 1440px) 450px, (min-width: 768px) 33vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="p-5 md:p-6">
+              <h3 className="text-lg font-medium">{title}</h3>
+              <p className="text-ink-muted mt-2">{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
@@ -372,11 +430,11 @@ export function Business({ settings }: { settings: Settings }) {
   );
 }
 
-// Ипотека и рассрочка — страницы проектов
+// Кредит и рассрочка — страницы проектов и домов в наличии
 export function Financing({ settings }: { settings: Settings }) {
   if (!settings.financing.length) return null;
   return (
-    <Section title="Ипотека и рассрочка">
+    <Section title="Кредит и рассрочка">
       <div className="grid gap-4 md:grid-cols-3">
         {settings.financing.map((f) => (
           <article key={f.title} className="rounded-card border-line border p-5">

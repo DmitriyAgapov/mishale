@@ -39,7 +39,7 @@ export function projectMetadata(p: Project, href: string): Metadata {
     `${searchName(p.title)} под ключ — ${price ? `цена от ${formatPrice(price)}` : "цена и планировка"}, Миасс`;
   const description =
     p.seo.description ??
-    `${searchName(p.title)}: ${pluralModules(p.params.modules)}, ${formatArea(p.params.area)}. Производство в собственном цеху в Миассе, гарантия 5 лет, монтаж по Челябинской области.`;
+    `${searchName(p.title)}: ${pluralModules(p.params.modules)}, ${formatArea(p.params.area)}. Производство в собственном цеху в Миассе, гарантия 5 лет, бесплатный монтаж по Миассу.`;
   return {
     title,
     description,

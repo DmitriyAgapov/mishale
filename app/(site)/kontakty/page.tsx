@@ -57,15 +57,15 @@ export default async function ContactsPage() {
               </div>
             )}
             <div className="mt-auto flex flex-wrap gap-3 pt-2">
-              {s.whatsapp && (
+              {s.max && (
                 <a
-                  href={s.whatsapp}
+                  href={s.max}
                   target="_blank"
                   rel="noopener"
-                  data-goal="click_whatsapp"
-                  className={button({ variant: "whatsapp" })}
+                  data-goal="click_max"
+                  className={button({ variant: "max" })}
                 >
-                  WhatsApp
+                  MAX
                 </a>
               )}
               {s.telegram && (

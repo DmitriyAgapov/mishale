@@ -20,7 +20,7 @@
   --color-dark-soft: #2c2a27;
   --color-on-dark-muted: #b5aea4;
   --color-accent: #2f6b3a;
-  --color-whatsapp: #17773f;
+  --color-max: #3f3cd8; /* кнопки MAX */
   --color-success: #2f6b3a;
   --color-danger: #b42318;
   /* Демо-режим (lib/demo.ts): пометки примеров на тестовом сайте */
