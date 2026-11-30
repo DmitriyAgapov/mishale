@@ -61,7 +61,7 @@ function draw(p) {
   const X = (x) => left + shift + (x - b.x0) * S;
   const Y = (y) => top + (y - b.y0) * S;
   const poly = (a) => pts(a.map((v, i) => (i % 2 ? Y(v) : X(v))));
-  const fs = Math.max(24, Math.min(40, S * 0.3)); // кегль подписей: у маленьких планов крупнее, чтобы читалось с телефона
+  const baseFs = Math.max(24, Math.min(40, S * 0.3)); // кегль подписей: у маленьких планов крупнее, чтобы читалось с телефона
   // Толщина стен в px: по масштабу, но в разумных пределах — у маленьких домов масштаб крупный
   const we = Math.min(18, Math.max(12, EXT * S));
   const wi = Math.min(10, Math.max(7, INT * S));
@@ -153,18 +153,28 @@ function draw(p) {
     );
   }
 
-  // Подписи помещений: только название. Площади — в списке слева от планировки на сайте
+  // Подписи помещений: название и под ним площадь (решение пользователя от 30.11.2026).
+  // Список помещений с площадями рядом с планировкой на сайте остаётся
   for (const r of p.rooms) {
     const [cx, cy] = [X(r.at[0]), Y(r.at[1])];
+    // small — мелкое помещение (тамбур, крыльцо): подпись меньше, чтобы не залезала на стены
+    const fs = r.small ? Math.round(baseFs * 0.72) : baseFs;
     const lines = r.name.split("\n");
     const lh = fs * 1.15;
-    const y0 = cy - ((lines.length - 1) * lh) / 2 + fs * 0.35;
+    const afs = Math.round(fs * 0.8); // кегль площади
+    const hasArea = typeof r.area === "number";
+    const total = (lines.length - 1) * lh + (hasArea ? afs * 1.2 : 0);
+    const y0 = cy - total / 2 + fs * 0.35;
     const color = r.open ? C.muted : C.ink;
     lines.forEach((l, i) =>
       out.push(
         `<text x="${cx}" y="${y0 + i * lh}" font-size="${fs}" font-weight="700" fill="${color}" text-anchor="middle">${esc(l)}</text>`,
       ),
     );
+    if (hasArea)
+      out.push(
+        `<text x="${cx}" y="${y0 + (lines.length - 1) * lh + afs * 1.2}" font-size="${afs}" font-weight="500" fill="${C.muted}" text-anchor="middle">${num(r.area)} м²</text>`,
+      );
   }
 
   // Размерные цепочки: сверху по осям X, слева по осям Y, плюс общий размер
@@ -253,12 +263,27 @@ const planNote = {
   ask: "раздел 3",
 };
 
+// node scripts/draw-plans.mjs dom-36-3m dom-54-3m — только эти планировки (без аргументов — все)
+const only = process.argv.slice(2);
+const pick = (slug) => !only.length || only.includes(slug);
+const exists = (f) =>
+  readFile(f).then(
+    () => true,
+    () => false,
+  );
+
 for (const [slug, p] of Object.entries(plans)) {
+  if (!pick(slug)) continue;
   if (!p.example) {
     // Настоящая планировка: картинка и список помещений — в данные проекта
     const src = `/images/projects/${slug}/plans/0/src.png`;
     await render(p, path.join(root, "public", src));
     const f = path.join(root, "content", "projects", `${slug}.json`);
+    // Проекта ещё нет в каталоге (новая линейка) — только картинка, в данные запишется после создания проекта
+    if (!(await exists(f))) {
+      console.log(`  ${slug}: нет content/projects/${slug}.json — данные не записаны`);
+      continue;
+    }
     const data = await readJson(f);
     data.plans = [{ src, alt: `Планировка: ${p.title.toLowerCase()}`, render: false, rooms: rooms(p) }];
     await writeJson(f, data);
@@ -278,6 +303,7 @@ for (const [slug, p] of Object.entries(plans)) {
 
 // Варианты с баней внутри: планировка дома, где часть помещений стала парной и моечной
 for (const [slug, v] of Object.entries(banyaVariants)) {
+  if (!pick(slug)) continue;
   const base = plans[slug];
   const p = {
     ...base,
