@@ -8,7 +8,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { banyaVariants, plans } from "./plans/data.mjs";
+import { banyaVariants, plans, saunaPlans } from "./plans/data.mjs";
 
 const root = process.cwd();
 const W = 1600; // ширина картинки, px
@@ -321,6 +321,23 @@ for (const [slug, v] of Object.entries(banyaVariants)) {
   const data = await readJson(f);
   data.banyaVariant.fill.plans = [
     { src, alt: `Пример планировки: ${p.title.toLowerCase()}`, render: false, rooms: rooms(p) },
+  ];
+  await writeJson(f, data);
+}
+
+// Варианты с сауной у домов 3 м: своя планировка → вариант с баней проекта (banyaVariant.value.plans)
+for (const [slug, p] of Object.entries(saunaPlans)) {
+  if (!pick(slug)) continue;
+  const src = `/images/projects/${slug}/banya-plans/0/src.png`;
+  await render(p, path.join(root, "public", src));
+  const f = path.join(root, "content", "projects", `${slug}.json`);
+  const data = (await exists(f)) ? await readJson(f) : null;
+  if (!data?.banyaVariant?.value) {
+    console.log(`  ${slug}: нет проекта или варианта с баней — данные не записаны`);
+    continue;
+  }
+  data.banyaVariant.value.plans = [
+    { src, alt: `Планировка: ${p.title.toLowerCase()}`, render: false, rooms: rooms(p) },
   ];
   await writeJson(f, data);
 }
