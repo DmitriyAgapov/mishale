@@ -25,8 +25,11 @@ DEMO_CONTENT= npm run build
 echo "== Архив релиза $REL"
 tar -czf "$TMP/release.tgz" \
   --exclude=.next/cache --exclude=.next/dev \
-  .next public content package.json package-lock.json .npmrc next.config.ts redirects.ts
+  .next public content package.json package-lock.json .npmrc next.config.ts redirects.ts   scripts/warm-images.sh
 echo "$COMMIT" > "$TMP/REVISION"
+# Подпись картинок (пути и размеры файлов public/): изменилась — общий кеш картинок на сервере чистим
+find public -type f -printf '%P %s
+' | sort | md5sum | cut -d' ' -f1 > "$TMP/PUBLIC_SIG"
 
 echo "== Загрузка на $HOST"
 # Диск сервера 9 ГБ: без запаса релиз распакуется не полностью
@@ -36,7 +39,7 @@ if [ "$FREE_MB" -lt 1024 ]; then
   exit 1
 fi
 ssh "$HOST" "mkdir -p $APP/releases/$REL"
-scp -q "$TMP/release.tgz" "$TMP/REVISION" "$HOST:$APP/releases/$REL/"
+scp -q "$TMP/release.tgz" "$TMP/REVISION" "$TMP/PUBLIC_SIG" "$HOST:$APP/releases/$REL/"
 
 echo "== Установка и переключение"
 ssh "$HOST" bash -s -- "$APP" "$REL" "$KEEP" <<'REMOTE'
@@ -53,6 +56,18 @@ else
   npm ci --omit=dev --no-audit --no-fund --loglevel=error
   npm cache clean --force --loglevel=error
 fi
+# Кеш пережатых картинок — общий для всех релизов, иначе после каждой выкладки он пустой
+# и первые посетители ждут, пока сервер пережмёт десятки картинок разом (LCP 17 с, 30.11.2026)
+SHARED="$APP/shared/images-cache"
+mkdir -p "$SHARED" .next/cache
+if ! cmp -s PUBLIC_SIG "$APP/shared/PUBLIC_SIG"; then
+  find "$SHARED" -mindepth 1 -delete
+  cp PUBLIC_SIG "$APP/shared/PUBLIC_SIG"
+  echo "Картинки изменились — общий кеш картинок очищен"
+fi
+rm -rf .next/cache/images
+ln -sfn "$SHARED" .next/cache/images
+
 ln -sfn "$APP/releases/$REL" "$APP/current"
 sudo -n /usr/bin/systemctl restart mishale
 
@@ -74,6 +89,9 @@ fi
 # Старые релизы: оставляем последние $KEEP
 ls -1d "$APP"/releases/*/ | sort | head -n -"$KEEP" | xargs -r rm -rf
 echo "Релиз $REL ($(cat REVISION)) запущен"
+# Прогрев в фоне, чтобы не держать выкладку; итог — в $APP/shared/warm.log
+nohup bash scripts/warm-images.sh > "$APP/shared/warm.log" 2>&1 < /dev/null &
+echo "Прогрев картинок запущен в фоне: tail $APP/shared/warm.log"
 REMOTE
 
 echo "== Готово. Проверка: npm run smoke -- http://45.15.252.47 (после DNS и HTTPS — https://mishale74.ru)"
