@@ -148,7 +148,7 @@ export function StockView({ item, settings }: { item: StockItem; settings: Setti
 
       {rest.length > 0 && (
         <Section eyebrow="Галерея" title="Фото">
-          <PhotoGrid photos={rest} />
+          <PhotoGrid photos={rest} slider />
         </Section>
       )}
 

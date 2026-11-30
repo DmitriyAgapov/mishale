@@ -213,7 +213,7 @@ export function Gallery({ project }: { project: Project }) {
   if (!rest.length) return null;
   return (
     <Section title="Ещё фото">
-      <PhotoGrid photos={rest} />
+      <PhotoGrid photos={rest} slider />
     </Section>
   );
 }
@@ -458,7 +458,7 @@ export function Delivery({ settings }: { settings: Settings }) {
           </li>
         ))}
       </ul>
-      <PhotoGrid photos={settings.deliveryPhotos} className="mt-8" />
+      <PhotoGrid photos={settings.deliveryPhotos} slider className="mt-8" />
     </Section>
   );
 }

@@ -139,7 +139,7 @@ export function CaseView({
 
       {rest.length > 0 && (
         <Section eyebrow="Галерея" title="Фото">
-          <PhotoGrid photos={rest} />
+          <PhotoGrid photos={rest} slider />
         </Section>
       )}
 
