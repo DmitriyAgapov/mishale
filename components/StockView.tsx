@@ -169,28 +169,34 @@ export function StockView({ item, settings }: { item: StockItem; settings: Setti
       )}
 
       {(item.items.length > 0 || item.extra.length > 0) && (
-        <Section eyebrow="Состав" title="Что входит в стоимость" tone="panel">
-          <div className={cn("grid gap-10", item.extra.length > 0 && "md:grid-cols-[1.4fr_1fr]")}>
-            <ul>
-              {item.items.map((i) => (
-                <li key={i} className="border-ink/15 flex gap-3 border-t py-3">
-                  <Check className="text-accent mt-0.5 size-5 shrink-0" aria-hidden />
-                  {i}
-                </li>
-              ))}
-            </ul>
-            {item.extra.length > 0 && (
-              <div>
-                <h3 className="text-h3 font-semibold">Оплачивается дополнительно</h3>
-                <ul className="mt-3">
-                  {item.extra.map((i) => (
-                    <li key={i} className="border-ink/15 text-ink-muted flex gap-3 border-t py-3">
-                      <Minus className="mt-0.5 size-5 shrink-0" aria-hidden />
+        // Две карточки в ряд, как в «Сравнении»: что входит — тёмная, доплаты — бежевая
+        <Section eyebrow="Состав" title="Состав и доплаты">
+          <div className={cn("grid gap-4", item.items.length > 0 && item.extra.length > 0 && "md:grid-cols-2")}>
+            {item.items.length > 0 && (
+              <article className="rounded-card bg-dark p-5 text-white md:p-6">
+                <h3 className="text-h3 font-semibold">Что входит в стоимость</h3>
+                <ul className="mt-4">
+                  {item.items.map((i) => (
+                    <li key={i} className="flex gap-3 border-t border-white/15 py-3">
+                      <Check className="text-accent mt-0.5 size-5 shrink-0" aria-hidden />
                       {i}
                     </li>
                   ))}
                 </ul>
-              </div>
+              </article>
+            )}
+            {item.extra.length > 0 && (
+              <article className="rounded-card bg-brand-soft p-5 md:p-6">
+                <h3 className="text-h3 font-semibold">Оплачивается дополнительно</h3>
+                <ul className="mt-4">
+                  {item.extra.map((i) => (
+                    <li key={i} className="border-ink/15 flex gap-3 border-t py-3">
+                      <Minus className="text-ink-muted mt-0.5 size-5 shrink-0" aria-hidden />
+                      {i}
+                    </li>
+                  ))}
+                </ul>
+              </article>
             )}
           </div>
         </Section>

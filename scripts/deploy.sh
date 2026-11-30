@@ -89,7 +89,9 @@ fi
 # Старые релизы: оставляем последние $KEEP
 ls -1d "$APP"/releases/*/ | sort | head -n -"$KEEP" | xargs -r rm -rf
 echo "Релиз $REL ($(cat REVISION)) запущен"
-# Прогрев в фоне, чтобы не держать выкладку; итог — в $APP/shared/warm.log
+# Прогрев в фоне, чтобы не держать выкладку; итог — в $APP/shared/warm.log.
+# Прогрев от прошлой выкладки останавливаем: два сразу — двойная нагрузка на одно ядро
+pkill -f warm-images.sh || true
 nohup bash scripts/warm-images.sh > "$APP/shared/warm.log" 2>&1 < /dev/null &
 echo "Прогрев картинок запущен в фоне: tail $APP/shared/warm.log"
 REMOTE
